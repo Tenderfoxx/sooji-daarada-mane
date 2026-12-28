@@ -77,14 +77,17 @@ export function SearchOverlay({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center p-4 sm:p-8 pt-14 sm:pt-20 animate-backdrop-fade"
+      className="fixed inset-0 z-[60] flex items-start justify-center p-0 sm:p-8 sm:pt-20 animate-backdrop-fade"
       role="dialog"
       aria-modal="true"
       aria-label="Search and Saved Wishlist"
     >
       <div className="absolute inset-0 bg-black/55 backdrop-blur-xs" onClick={onClose} />
 
-      <div className="relative z-10 w-full max-w-3xl max-h-[82vh] flex flex-col bg-white text-[#111111] border border-[#E5E5E5] shadow-2xl overflow-hidden animate-modal-reveal">
+      <div
+        data-lenis-prevent
+        className="relative z-10 w-full h-full sm:h-auto max-w-3xl sm:max-h-[82vh] flex flex-col bg-white text-[#111111] sm:border border-[#E5E5E5] shadow-2xl overflow-hidden animate-modal-reveal"
+      >
         <div className="px-6 py-4 border-b border-[#E5E5E5] flex items-center justify-between gap-4">
           <div className="flex items-center gap-6">
             <button

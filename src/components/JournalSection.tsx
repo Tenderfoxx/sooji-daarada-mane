@@ -25,17 +25,21 @@ export function JournalSection({ onModalStateChange }: JournalSectionProps) {
 
   return (
     <>
-      <section id="journal" className="py-14 sm:py-16 lg:py-20 bg-[#F8F7F4] border-b border-[#E6E3DD]">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
-          <div className="pb-7 border-b border-[#E0DDD6]">
-            <h2 className="font-editorial text-3xl sm:text-[2.75rem] text-[#141413] leading-tight">
+      <section id="journal" className="py-12 sm:py-16 lg:py-20 bg-[#F8F7F4] border-b border-[#E6E3DD]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-10">
+          <div className="pb-6 sm:pb-7 border-b border-[#E0DDD6]">
+            <h2 className="font-editorial text-[1.9rem] sm:text-[2.75rem] text-[#141413] leading-tight">
               Journal
             </h2>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8">
+          {/* Horizontal Swipe Carousel on Mobile + 3-Col Grid on Desktop */}
+          <div className="mt-7 sm:mt-8 flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-4 -mx-4 px-4 pb-1 md:grid md:grid-cols-3 md:gap-7 lg:gap-8 md:mx-0 md:px-0 md:overflow-visible">
             {JOURNAL_ARTICLES.map((article) => (
-              <article key={article.id} className="group flex flex-col bg-[#FCFBFA] border border-[#E5E2DC]">
+              <article
+                key={article.id}
+                className="group w-[82vw] max-w-[315px] shrink-0 snap-start md:w-auto md:max-w-none flex flex-col bg-[#FCFBFA] border border-[#E5E2DC]"
+              >
                 <button
                   type="button"
                   onClick={() => setActiveArticle(article)}
@@ -83,7 +87,7 @@ export function JournalSection({ onModalStateChange }: JournalSectionProps) {
       {/* Clean Story Reader Modal */}
       {activeArticle && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 animate-backdrop-fade"
+          className="fixed inset-0 z-[60] flex items-center justify-center p-0 sm:p-8 animate-backdrop-fade"
           role="dialog"
           aria-modal="true"
           aria-label={activeArticle.title}
@@ -92,7 +96,10 @@ export function JournalSection({ onModalStateChange }: JournalSectionProps) {
             className="absolute inset-0 bg-black/60 backdrop-blur-xs"
             onClick={() => setActiveArticle(null)}
           />
-          <article className="relative z-10 w-full max-w-3xl max-h-[88vh] overflow-y-auto bg-[#FCFBFA] text-[#141413] border border-[#E5E2DC] shadow-2xl animate-modal-reveal">
+          <article
+            data-lenis-prevent
+            className="relative z-10 w-full h-full sm:h-auto max-w-3xl sm:max-h-[88vh] overflow-y-auto overscroll-contain bg-[#FCFBFA] text-[#141413] sm:border border-[#E5E2DC] shadow-2xl animate-modal-reveal"
+          >
             <button
               type="button"
               onClick={() => setActiveArticle(null)}

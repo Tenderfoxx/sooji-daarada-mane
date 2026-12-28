@@ -39,13 +39,16 @@ export function TradeModal({ open, onClose }: TradeModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 animate-backdrop-fade"
+      className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6 animate-backdrop-fade"
       role="dialog"
       aria-modal="true"
       aria-label="Wholesale, Reseller & Bridal Commissions"
     >
       <div className="absolute inset-0 bg-black/60 backdrop-blur-xs" onClick={onClose} />
-      <div className="relative z-10 w-full max-w-xl max-h-[90vh] overflow-y-auto bg-white text-[#111111] p-7 sm:p-9 border border-[#E5E5E5] shadow-2xl animate-modal-reveal">
+      <div
+        data-lenis-prevent
+        className="relative z-10 w-full max-w-xl max-h-[92vh] overflow-y-auto overscroll-contain bg-white text-[#111111] p-5 sm:p-9 border border-[#E5E5E5] shadow-2xl animate-modal-reveal"
+      >
         <button
           type="button"
           onClick={onClose}
@@ -203,13 +206,16 @@ export function PolicyModal({ policyId, onClose }: PolicyModalProps) {
 
     return (
       <div
-        className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 animate-backdrop-fade"
+        className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6 animate-backdrop-fade"
         role="dialog"
         aria-modal="true"
         aria-label="Track your order"
       >
         <div className="absolute inset-0 bg-black/60 backdrop-blur-xs" onClick={onClose} />
-        <div className="relative z-10 w-full max-w-lg bg-white text-[#111111] p-7 sm:p-9 border border-[#E5E5E5] shadow-2xl animate-modal-reveal">
+        <div
+          data-lenis-prevent
+          className="relative z-10 w-full max-w-lg max-h-[92vh] overflow-y-auto overscroll-contain bg-white text-[#111111] p-5 sm:p-9 border border-[#E5E5E5] shadow-2xl animate-modal-reveal"
+        >
           <button
             type="button"
             onClick={onClose}
@@ -275,13 +281,16 @@ export function PolicyModal({ policyId, onClose }: PolicyModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 animate-backdrop-fade"
+      className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6 animate-backdrop-fade"
       role="dialog"
       aria-modal="true"
       aria-label={doc.title}
     >
       <div className="absolute inset-0 bg-black/60 backdrop-blur-xs" onClick={onClose} />
-      <div className="relative z-10 w-full max-w-2xl max-h-[86vh] overflow-y-auto bg-white text-[#111111] p-7 sm:p-10 border border-[#E5E5E5] shadow-2xl animate-modal-reveal">
+      <div
+        data-lenis-prevent
+        className="relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto overscroll-contain bg-white text-[#111111] p-5 sm:p-10 border border-[#E5E5E5] shadow-2xl animate-modal-reveal"
+      >
         <button
           type="button"
           onClick={onClose}

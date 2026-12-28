@@ -77,19 +77,19 @@ export function ShopNowShowcase({ onEnterShop }: ShopNowShowcaseProps) {
   return (
     <section
       id="shop-portal"
-      className="py-14 sm:py-16 lg:py-20 bg-[#FCFBFA] text-[#141413] border-b border-[#E6E3DD]"
+      className="py-12 sm:py-16 lg:py-20 bg-[#FCFBFA] text-[#141413] border-b border-[#E6E3DD]"
     >
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
-        {/* Clean Minimal Header — Zero Subtitles */}
-        <div className="flex items-end justify-between gap-4 pb-7 border-b border-[#E6E3DD]">
-          <h2 className="font-editorial text-3xl sm:text-[2.75rem] text-[#141413] leading-tight">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-10">
+        {/* Clean Minimal Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-6 sm:pb-7 border-b border-[#E6E3DD]">
+          <h2 className="font-editorial text-[1.9rem] sm:text-[2.75rem] text-[#141413] leading-tight">
             The Collections
           </h2>
 
           <button
             type="button"
             onClick={() => onEnterShop('all')}
-            className="nap-link text-[#141413] cursor-pointer"
+            className="nap-link text-[#141413] self-start sm:self-end cursor-pointer"
           >
             <span>Shop All {PRODUCTS.length} Pieces</span>
             <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.6} />
@@ -97,7 +97,7 @@ export function ShopNowShowcase({ onEnterShop }: ShopNowShowcaseProps) {
         </div>
 
         {/* Row 1 — Two Flagship Visual Cards */}
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <div className="mt-7 sm:mt-8 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 lg:gap-8">
           {FLAGSHIP_CARDS.map((card) => (
             <article
               key={card.slug}
@@ -107,7 +107,7 @@ export function ShopNowShowcase({ onEnterShop }: ShopNowShowcaseProps) {
                 type="button"
                 onClick={() => onEnterShop(card.slug)}
                 aria-label={`Shop ${card.title}`}
-                className="relative aspect-[4/4.5] w-full bg-[#EFECE5] overflow-hidden text-left cursor-pointer"
+                className="relative aspect-[4/4.2] md:aspect-[4/4.5] w-full bg-[#EFECE5] overflow-hidden text-left cursor-pointer"
               >
                 <SafeImage
                   src={card.image}
@@ -126,9 +126,10 @@ export function ShopNowShowcase({ onEnterShop }: ShopNowShowcaseProps) {
                 />
               </button>
 
-              <div className="px-6 py-5 sm:px-7 sm:py-6 flex flex-wrap items-center justify-between gap-4">
+              {/* Unified Zero-Truncation Card Footer */}
+              <div className="p-5 sm:px-7 sm:py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h3 className="font-editorial text-2xl sm:text-[1.85rem] text-[#141413] leading-tight">
+                  <h3 className="font-editorial text-[1.5rem] sm:text-[1.85rem] text-[#141413] leading-tight">
                     {card.title}
                   </h3>
                   <p className="mt-1 text-sm text-[#54524E]">{card.priceFrom}</p>
@@ -137,7 +138,7 @@ export function ShopNowShowcase({ onEnterShop }: ShopNowShowcaseProps) {
                 <button
                   type="button"
                   onClick={() => onEnterShop(card.slug)}
-                  className="shop-now-cta tactile-btn group/btn relative overflow-hidden inline-flex items-center gap-3 px-7 py-3 bg-[#141413] text-[#F8F7F4] text-xs font-semibold uppercase tracking-[0.18em] cursor-pointer"
+                  className="shop-now-cta tactile-btn group/btn relative overflow-hidden w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-3 bg-[#141413] text-[#F8F7F4] text-xs font-semibold uppercase tracking-[0.18em] cursor-pointer shrink-0"
                 >
                   <span className="relative z-10">Shop Now</span>
                   <ArrowRight
@@ -150,8 +151,8 @@ export function ShopNowShowcase({ onEnterShop }: ShopNowShowcaseProps) {
           ))}
         </div>
 
-        {/* Row 2 — Three Sculpted Curated Cards */}
-        <div className="mt-6 lg:mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        {/* Row 2 — Three Sculpted Curated Cards (Never Truncates on Mobile) */}
+        <div className="mt-5 sm:mt-6 lg:mt-8 grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
           {CURATED_CARDS.map((card) => (
             <article
               key={card.slug}
@@ -161,7 +162,7 @@ export function ShopNowShowcase({ onEnterShop }: ShopNowShowcaseProps) {
                 type="button"
                 onClick={() => onEnterShop(card.slug)}
                 aria-label={`Shop ${card.title}`}
-                className="relative aspect-[3/3.75] w-full bg-[#EFECE5] overflow-hidden text-left cursor-pointer"
+                className="relative aspect-[4/4.2] md:aspect-[3/3.75] w-full bg-[#EFECE5] overflow-hidden text-left cursor-pointer"
               >
                 <SafeImage
                   src={card.image}
@@ -180,9 +181,9 @@ export function ShopNowShowcase({ onEnterShop }: ShopNowShowcaseProps) {
                 />
               </button>
 
-              <div className="p-5 sm:p-6 flex items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <h3 className="font-editorial text-xl sm:text-[1.45rem] text-[#141413] leading-snug truncate">
+              <div className="p-5 sm:p-6 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+                <div>
+                  <h3 className="font-editorial text-[1.45rem] sm:text-[1.45rem] text-[#141413] leading-snug">
                     {card.title}
                   </h3>
                   <p className="mt-1 text-sm text-[#54524E]">{card.priceFrom}</p>
@@ -191,7 +192,7 @@ export function ShopNowShowcase({ onEnterShop }: ShopNowShowcaseProps) {
                 <button
                   type="button"
                   onClick={() => onEnterShop(card.slug)}
-                  className="shop-now-cta tactile-btn group/btn relative overflow-hidden inline-flex items-center gap-2 px-5 py-2.5 bg-[#141413] text-[#F8F7F4] text-xs font-semibold uppercase tracking-[0.16em] cursor-pointer shrink-0"
+                  className="shop-now-cta tactile-btn group/btn relative overflow-hidden w-full xl:w-auto inline-flex items-center justify-center gap-2.5 px-5 py-3 xl:py-2.5 bg-[#141413] text-[#F8F7F4] text-xs font-semibold uppercase tracking-[0.16em] cursor-pointer shrink-0"
                 >
                   <span className="relative z-10">Shop Now</span>
                   <ArrowRight

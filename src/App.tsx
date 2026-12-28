@@ -319,8 +319,8 @@ export function App() {
       />
 
       {activePage === 'home' ? (
-        /* === SPACE 1: PURE EDITORIAL MAISON HOME (MONOLOGUE + MAGNETIC SHOP NOW PORTALS) === */
-        <main className="animate-backdrop-fade">
+        /* === SPACE 1: PURE EDITORIAL HOME (MONOLOGUE + INDIVIDUAL SHOP NOW CARDS) === */
+        <main>
           <HeroCinema
             onEnterShop={handleEnterShop}
             onScrollToStory={() => scrollToTarget('#manifesto')}
@@ -342,10 +342,10 @@ export function App() {
         </main>
       ) : (
         /* === SPACE 2: DEDICATED LUXURY SHOPPING SPACE (#/shop) === */
-        <main className="animate-backdrop-fade">
+        <main>
           {/* Clean Shop Header Banner */}
           <div className="bg-[#F1EFE9] border-b border-[#E6E3DD]">
-            <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-4 sm:py-5 flex flex-col md:flex-row md:items-center justify-between gap-3.5">
               <div className="flex items-center gap-3">
                 <button
                   type="button"
@@ -461,6 +461,7 @@ export function App() {
       <PolicyModal policyId={policyModalId} onClose={() => setPolicyModalId(null)} />
 
       <ConciergeWidget
+        hidden={anyOverlayOpen}
         onOpenTrack={() => setPolicyModalId('track')}
         onOpenTrade={() => setTradeOpen(true)}
       />
@@ -470,7 +471,7 @@ export function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 left-5 z-50 max-w-sm bg-[#141413] text-[#F8F7F4] px-4 py-3 border border-white/15 shadow-xl flex items-center gap-2.5 text-xs animate-modal-reveal"
+          className="fixed bottom-4 left-4 right-16 sm:right-auto sm:bottom-5 sm:left-5 z-[70] max-w-sm bg-[#141413] text-[#F8F7F4] px-4 py-3 border border-white/15 shadow-xl flex items-center gap-2.5 text-xs animate-modal-reveal"
         >
           <Check className="w-3.5 h-3.5 shrink-0" strokeWidth={2.2} />
           <span className="truncate">{toastMessage}</span>

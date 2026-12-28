@@ -19,12 +19,12 @@ export function KasutiShowcase({ onEnterShop, onQuickView }: KasutiShowcaseProps
   return (
     <section
       id="kasuti-atelier"
-      className="py-14 sm:py-16 lg:py-20 bg-[#F1EFE9] text-[#141413] border-b border-[#E6E3DD]"
+      className="py-12 sm:py-16 lg:py-20 bg-[#F1EFE9] text-[#141413] border-b border-[#E6E3DD]"
     >
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-10">
         {/* Clean Editorial Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-7 border-b border-[#DFDCD5]">
-          <h2 className="font-editorial text-3xl sm:text-[2.75rem] text-[#141413] leading-tight">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-6 sm:pb-7 border-b border-[#DFDCD5]">
+          <h2 className="font-editorial text-[1.9rem] sm:text-[2.75rem] text-[#141413] leading-tight">
             Karnataka Kasuti Silks
           </h2>
 
@@ -38,18 +38,18 @@ export function KasutiShowcase({ onEnterShop, onQuickView }: KasutiShowcaseProps
           </button>
         </div>
 
-        {/* 3 Luminous Jewel-Toned Silk Cards — Zero Micro-Subtitles */}
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        {/* Silky Horizontal Swipe Carousel on Mobile + 3-Col Studio Grid on Desktop */}
+        <div className="mt-7 sm:mt-8 flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-4 -mx-4 px-4 pb-1 md:grid md:grid-cols-3 md:gap-6 lg:gap-8 md:mx-0 md:px-0 md:overflow-visible">
           {kasutiPieces.map((piece) => (
             <article
               key={piece.id}
-              className="group flex flex-col bg-[#FCFBFA] border border-[#E6E3DD] transition-colors duration-300 hover:border-[#C5C0B6]"
+              className="group w-[80vw] max-w-[310px] shrink-0 snap-start md:w-auto md:max-w-none flex flex-col bg-[#FCFBFA] border border-[#E6E3DD] transition-colors duration-300 hover:border-[#C5C0B6]"
             >
               <button
                 type="button"
                 onClick={() => onQuickView(piece)}
                 aria-label={`Inspect ${piece.name}`}
-                className="relative aspect-[3/4.05] w-full bg-[#EFECE5] overflow-hidden text-left cursor-pointer"
+                className="relative aspect-[3/3.8] md:aspect-[3/4.05] w-full bg-[#EFECE5] overflow-hidden text-left cursor-pointer"
               >
                 <SafeImage
                   src={piece.image}
@@ -70,22 +70,22 @@ export function KasutiShowcase({ onEnterShop, onQuickView }: KasutiShowcaseProps
                 )}
               </button>
 
-              <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
+              <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between gap-4">
                 <button
                   type="button"
                   onClick={() => onQuickView(piece)}
-                  className="block text-left font-editorial text-xl sm:text-[1.4rem] text-[#141413] leading-snug hover:opacity-65 transition-opacity cursor-pointer"
+                  className="block text-left font-editorial text-lg sm:text-[1.4rem] text-[#141413] leading-snug hover:opacity-65 transition-opacity cursor-pointer"
                 >
                   {piece.name}
                 </button>
 
-                <div className="pt-4 border-t border-[#ECE9E2] flex items-center justify-between gap-3">
+                <div className="pt-3.5 border-t border-[#ECE9E2] flex items-center justify-between gap-3">
                   <p className="text-sm font-medium text-[#141413]">{formatINR(piece.price)}</p>
 
                   <button
                     type="button"
                     onClick={() => onEnterShop('kasuti-sarees')}
-                    className="shop-now-cta tactile-btn group/btn relative overflow-hidden inline-flex items-center gap-2 px-5 py-2.5 bg-[#141413] text-[#F8F7F4] text-xs font-semibold uppercase tracking-[0.16em] cursor-pointer"
+                    className="shop-now-cta tactile-btn group/btn relative overflow-hidden inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 bg-[#141413] text-[#F8F7F4] text-xs font-semibold uppercase tracking-[0.15em] cursor-pointer shrink-0"
                   >
                     <span className="relative z-10">Shop Now</span>
                     <ArrowRight

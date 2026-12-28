@@ -9,23 +9,24 @@ export function StitchAnatomy() {
   return (
     <section
       id="craft"
-      className="py-14 sm:py-16 lg:py-20 bg-[#FCFBFA] text-[#141413] border-b border-[#E6E3DD]"
+      className="py-12 sm:py-16 lg:py-20 bg-[#FCFBFA] text-[#141413] border-b border-[#E6E3DD]"
     >
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="pb-7 border-b border-[#E6E3DD]">
-          <h2 className="font-editorial text-3xl sm:text-[2.75rem] text-[#141413] leading-tight">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-10">
+        <div className="pb-6 sm:pb-7 border-b border-[#E6E3DD]">
+          <h2 className="font-editorial text-[1.9rem] sm:text-[2.75rem] text-[#141413] leading-tight">
             Inside The Craft
           </h2>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-stretch">
+        <div className="mt-7 sm:mt-8 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-stretch">
           {/* Left 7 Cols — Interactive Embroidery Macro */}
-          <div className="lg:col-span-7 relative bg-[#EFECE5] min-h-[360px] sm:min-h-[430px] lg:min-h-[470px] overflow-hidden border border-[#E2DFD8]">
+          <div className="lg:col-span-7 relative bg-[#EFECE5] min-h-[290px] sm:min-h-[430px] lg:min-h-[470px] overflow-hidden border border-[#E2DFD8]">
             <SafeImage
               src="https://images.pexels.com/photos/6786953/pexels-photo-6786953.jpeg?auto=compress&w=1600"
               fallbackSrc="https://soojidaara.in/cdn/shop/files/IMG_4553.jpg?v=1797074588"
               alt="Close-up of colorful geometric hand embroidery"
               objectPosition="center center"
+              loading="eager"
               className="absolute inset-0 w-full h-full object-cover contrast-[1.08] saturate-[1.08]"
             />
 
@@ -61,9 +62,9 @@ export function StitchAnatomy() {
           </div>
 
           {/* Right 5 Cols — Clean Matte Detail Card */}
-          <div className="lg:col-span-5 bg-[#F8F7F4] border border-[#E5E2DC] p-7 sm:p-9 flex flex-col justify-between">
+          <div className="lg:col-span-5 bg-[#F8F7F4] border border-[#E5E2DC] p-5 sm:p-9 flex flex-col justify-between">
             <div key={activeHotspot.id} className="animate-modal-reveal">
-              <h3 className="font-editorial text-3xl text-[#141413] leading-tight">
+              <h3 className="font-editorial text-2xl sm:text-3xl text-[#141413] leading-tight">
                 {activeHotspot.name}
               </h3>
 

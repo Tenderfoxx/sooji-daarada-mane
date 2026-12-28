@@ -109,7 +109,7 @@ export function BagDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end animate-backdrop-fade"
+      className="fixed inset-0 z-[60] flex justify-end animate-backdrop-fade"
       role="dialog"
       aria-modal="true"
       aria-label="Shopping Bag"
@@ -180,7 +180,7 @@ export function BagDrawer({
         )}
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto px-6 py-6">
+        <div data-lenis-prevent className="flex-1 overflow-y-auto overscroll-contain px-5 sm:px-6 py-5 pb-8">
           {step === 'confirmed' ? (
             <div className="py-10 text-center space-y-5">
               <CheckCircle2 className="w-10 h-10 mx-auto text-[#111111]" strokeWidth={1.4} />
@@ -392,10 +392,10 @@ export function BagDrawer({
                           />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="text-[11px] font-medium text-[#111111] truncate">
+                          <p className="text-xs font-medium text-[#111111] leading-snug line-clamp-2">
                             {addon.name}
                           </p>
-                          <p className="text-[11px] font-semibold text-[#B21E24]">
+                          <p className="text-xs font-semibold text-[#B21E24] mt-0.5">
                             {formatINR(addon.price)}
                           </p>
                         </div>

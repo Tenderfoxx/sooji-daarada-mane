@@ -87,24 +87,25 @@ export function PatronVoices({ onQuickView }: PatronVoicesProps) {
       id="patron-letters"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="py-14 sm:py-16 lg:py-20 bg-[#F1EFE9] text-[#141413] border-b border-[#E6E3DD]"
+      className="py-12 sm:py-16 lg:py-20 bg-[#F1EFE9] text-[#141413] border-b border-[#E6E3DD]"
     >
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
-        {/* Clean Header Bar */}
-        <div className="flex items-end justify-between gap-4 pb-7 border-b border-[#DFDCD5]">
-          <h2 className="font-editorial text-3xl sm:text-[2.75rem] text-[#141413] leading-tight">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-10">
+        {/* Clean Non-Colliding Header Bar */}
+        <div className="flex items-center justify-between gap-3 pb-6 sm:pb-7 border-b border-[#DFDCD5]">
+          <h2 className="font-editorial text-[1.75rem] sm:text-[2.75rem] text-[#141413] leading-tight whitespace-nowrap">
             Client Reviews
           </h2>
 
-          <div className="flex items-center gap-3">
-            <span className="font-editorial text-base text-[#54524E] tabular-nums mr-2">
-              {String(activeIndex + 1).padStart(2, '0')} / {String(TESTIMONIALS.length).padStart(2, '0')}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <span className="font-editorial text-sm sm:text-base text-[#54524E] tabular-nums whitespace-nowrap mr-1">
+              {String(activeIndex + 1).padStart(2, '0')} /{' '}
+              {String(TESTIMONIALS.length).padStart(2, '0')}
             </span>
             <button
               type="button"
               onClick={handlePrev}
               aria-label="Previous review"
-              className="tactile-btn w-11 h-11 bg-[#FCFBFA] border border-[#D4D0C8] flex items-center justify-center text-[#141413] hover:bg-[#141413] hover:text-[#F8F7F4] hover:border-[#141413] cursor-pointer"
+              className="tactile-btn w-9 h-9 sm:w-11 sm:h-11 bg-[#FCFBFA] border border-[#D4D0C8] flex items-center justify-center text-[#141413] hover:bg-[#141413] hover:text-[#F8F7F4] hover:border-[#141413] cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" strokeWidth={1.6} />
             </button>
@@ -112,7 +113,7 @@ export function PatronVoices({ onQuickView }: PatronVoicesProps) {
               type="button"
               onClick={handleNext}
               aria-label="Next review"
-              className="tactile-btn w-11 h-11 bg-[#FCFBFA] border border-[#D4D0C8] flex items-center justify-center text-[#141413] hover:bg-[#141413] hover:text-[#F8F7F4] hover:border-[#141413] cursor-pointer"
+              className="tactile-btn w-9 h-9 sm:w-11 sm:h-11 bg-[#FCFBFA] border border-[#D4D0C8] flex items-center justify-center text-[#141413] hover:bg-[#141413] hover:text-[#F8F7F4] hover:border-[#141413] cursor-pointer"
             >
               <ArrowRight className="w-4 h-4" strokeWidth={1.6} />
             </button>
@@ -120,14 +121,14 @@ export function PatronVoices({ onQuickView }: PatronVoicesProps) {
         </div>
 
         {/* Sculpted Editorial Lookbook Review Stage */}
-        <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+        <div className="mt-7 sm:mt-8 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-stretch">
           {/* Left 5 Cols — Full-Bleed Real Piece Portrait */}
           <div className="lg:col-span-5 flex flex-col bg-[#FCFBFA] border border-[#E6E3DD]">
             <button
               type="button"
               onClick={() => onQuickView(matchedProduct)}
               aria-label={`View ${matchedProduct.name}`}
-              className="group relative aspect-[4/4.4] w-full bg-[#EFECE5] overflow-hidden text-left cursor-pointer"
+              className="group relative aspect-[4/3.5] sm:aspect-[4/4.1] lg:aspect-[4/4.4] w-full bg-[#EFECE5] overflow-hidden text-left cursor-pointer"
             >
               {TESTIMONIALS.map((item, idx) => {
                 const visual = REVIEW_VISUALS[item.id] ?? REVIEW_VISUALS['t-shefali'];
@@ -154,14 +155,14 @@ export function PatronVoices({ onQuickView }: PatronVoicesProps) {
               })}
             </button>
 
-            <div className="px-6 py-4 flex items-center justify-between gap-4 border-t border-[#ECE9E2]">
-              <p className="font-editorial text-lg text-[#141413] truncate">
+            <div className="px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-t border-[#ECE9E2]">
+              <p className="font-editorial text-base sm:text-lg text-[#141413] leading-snug">
                 {activeReview.pieceAcquired}
               </p>
               <button
                 type="button"
                 onClick={() => onQuickView(matchedProduct)}
-                className="nap-link text-[#141413] shrink-0 cursor-pointer"
+                className="nap-link text-[#141413] self-start sm:self-auto shrink-0 cursor-pointer"
               >
                 <span>View Piece</span>
                 <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.6} />
@@ -170,9 +171,8 @@ export function PatronVoices({ onQuickView }: PatronVoicesProps) {
           </div>
 
           {/* Right 7 Cols — Giant Airy Magazine Pull-Quote Stage */}
-          <div className="lg:col-span-7 bg-[#FCFBFA] border border-[#E6E3DD] p-7 sm:p-10 lg:p-14 flex flex-col justify-between gap-10">
+          <div className="lg:col-span-7 bg-[#FCFBFA] border border-[#E6E3DD] p-5 sm:p-10 lg:p-14 flex flex-col justify-between gap-7 sm:gap-10">
             <div key={activeReview.id} className="animate-modal-reveal">
-              {/* Crisp 5-Star Rating */}
               <div className="flex items-center gap-1.5 text-[#141413]" aria-label="5 out of 5 stars">
                 {Array.from({ length: 5 }).map((_, starIdx) => (
                   <Star
@@ -183,22 +183,19 @@ export function PatronVoices({ onQuickView }: PatronVoicesProps) {
                 ))}
               </div>
 
-              {/* Giant Clean Editorial Pull-Quote */}
-              <blockquote className="mt-7 font-serif-display italic font-light text-2xl sm:text-3xl lg:text-[2.15rem] leading-[1.38] text-[#141413]">
+              <blockquote className="mt-5 sm:mt-7 font-serif-display italic font-light text-[1.35rem] sm:text-3xl lg:text-[2.15rem] leading-[1.42] sm:leading-[1.38] text-[#141413]">
                 “{activeReview.quote}”
               </blockquote>
 
-              {/* Clean Author Signature */}
-              <div className="mt-8 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                <p className="font-editorial text-xl sm:text-2xl text-[#141413]">
+              <div className="mt-6 sm:mt-8 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <p className="font-editorial text-lg sm:text-2xl text-[#141413]">
                   {activeReview.author}
                 </p>
                 <span className="text-sm text-[#6E6B66]">{activeReview.location}</span>
               </div>
             </div>
 
-            {/* Interactive Patron Switcher Strip */}
-            <div className="pt-6 border-t border-[#ECE9E2]">
+            <div className="pt-5 sm:pt-6 border-t border-[#ECE9E2]">
               <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
                 {TESTIMONIALS.map((item, idx) => {
                   const visual = REVIEW_VISUALS[item.id];

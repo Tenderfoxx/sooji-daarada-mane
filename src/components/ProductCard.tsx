@@ -1,4 +1,4 @@
-import { Heart } from 'lucide-react';
+import { Heart, Plus } from 'lucide-react';
 import { Product, formatINR } from '../data/catalog';
 import { SafeImage } from './SafeImage';
 
@@ -19,8 +19,8 @@ export function ProductCard({
 }: ProductCardProps) {
   return (
     <article className="group flex flex-col">
-      {/* Pure, Unobstructed 0px Rectangular Gallery Frame — Zero corner badges or curved boxes */}
-      <div className="relative bg-[#F5F5F5] aspect-[3/4] overflow-hidden">
+      {/* Unobstructed Gallery Frame */}
+      <div className="relative bg-[#EFECE5] aspect-[3/4] overflow-hidden">
         <button
           type="button"
           onClick={() => onQuickView(product)}
@@ -41,12 +41,12 @@ export function ProductCard({
               fallbackSrc={product.fallbackImage}
               alt={`${product.name} alternate view`}
               objectPosition={product.objectPosition}
-              className="absolute inset-0 w-full h-full object-cover brightness-[1.02] contrast-[1.06] saturate-[1.09] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+              className="hidden sm:block absolute inset-0 w-full h-full object-cover brightness-[1.02] contrast-[1.06] saturate-[1.09] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
             />
           )}
         </button>
 
-        {/* Quiet Hover-Only Wishlist Icon */}
+        {/* Wishlist Icon: Gently Visible on Mobile Touch, Hover-Reveal on Desktop */}
         <button
           type="button"
           onClick={(e) => {
@@ -54,15 +54,17 @@ export function ProductCard({
             onToggleWishlist(product);
           }}
           aria-label={isSaved ? 'Remove from saved' : 'Save piece'}
-          className={`tactile-btn absolute top-3 right-3 w-8 h-8 bg-white/90 flex items-center justify-center text-[#111111] transition-opacity duration-250 cursor-pointer ${
-            isSaved ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 focus:opacity-100'
+          className={`tactile-btn absolute top-2.5 right-2.5 sm:top-3 sm:right-3 w-8 h-8 bg-white/90 flex items-center justify-center text-[#111111] transition-opacity duration-250 cursor-pointer ${
+            isSaved
+              ? 'opacity-100'
+              : 'opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100'
           }`}
         >
-          <Heart className="w-3.5 h-3.5" strokeWidth={1.5} fill={isSaved ? '#111111' : 'none'} />
+          <Heart className="w-3.5 h-3.5" strokeWidth={1.6} fill={isSaved ? '#111111' : 'none'} />
         </button>
 
-        {/* Whisper-Clean Hover Action Strip */}
-        <div className="absolute inset-x-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out grid grid-cols-2 border-t border-[#EAEAEA]">
+        {/* Desktop-Only Hover Action Strip (Never Glitches or Overlaps Titles on Mobile Touch) */}
+        <div className="hidden sm:grid absolute inset-x-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out grid-cols-2 border-t border-[#EAEAEA]">
           <button
             type="button"
             onClick={() => onQuickView(product)}
@@ -80,22 +82,36 @@ export function ProductCard({
         </div>
       </div>
 
-      {/* Clean Editorial Caption Beneath Frame — Zero Micro-Subtitles */}
-      <div className="pt-4 flex-1 flex flex-col justify-between">
+      {/* Clean Editorial Caption Beneath Frame */}
+      <div className="pt-3 sm:pt-4 flex-1 flex flex-col justify-between gap-2">
         <button
           type="button"
           onClick={() => onQuickView(product)}
-          className="block text-left font-serif-display text-[1.22rem] leading-[1.3] text-[#111111] hover:opacity-65 transition-opacity line-clamp-2 cursor-pointer"
+          className="block text-left font-serif-display text-[1rem] sm:text-[1.22rem] leading-[1.3] text-[#111111] hover:opacity-65 transition-opacity line-clamp-2 cursor-pointer"
         >
           {product.name}
         </button>
 
-        <div className="mt-2.5 flex items-baseline justify-between gap-2">
-          <span className="text-sm font-medium tracking-[0.02em] text-[#111111]">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-xs sm:text-sm font-medium tracking-[0.02em] text-[#111111]">
             {formatINR(product.price)}
           </span>
+
+          {/* Touch-Friendly Mobile Quick-Add Button */}
+          <button
+            type="button"
+            onClick={() => onAddToBag(product)}
+            aria-label={`Add ${product.name} to bag`}
+            className="tactile-btn sm:hidden inline-flex items-center gap-1 px-2.5 py-1 bg-[#141413] text-[#F8F7F4] text-[10px] font-semibold uppercase tracking-[0.12em] cursor-pointer"
+          >
+            <Plus className="w-3 h-3" strokeWidth={2} />
+            <span>Add</span>
+          </button>
+
           {product.stockLeft === 1 && (
-            <span className="font-serif-display italic text-xs text-[#6E6B66]">One of One</span>
+            <span className="hidden sm:inline font-serif-display italic text-xs text-[#6E6B66]">
+              One of One
+            </span>
           )}
         </div>
       </div>

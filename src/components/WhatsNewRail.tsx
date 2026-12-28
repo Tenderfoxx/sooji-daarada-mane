@@ -31,8 +31,8 @@ export function WhatsNewRail({
   };
 
   return (
-    <section id="whats-new" className="py-14 sm:py-18 bg-[#FCFBFA] border-b border-[#E6E3DD]">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+    <section id="whats-new" className="py-10 sm:py-16 bg-[#FCFBFA] border-b border-[#E6E3DD]">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
         {/* Clean Left 3-Column Editorial Anchor (Zero stacked subheadings) */}
         <div className="lg:col-span-3 lg:pr-4 flex flex-col justify-between h-full">
           <div>
@@ -77,12 +77,12 @@ export function WhatsNewRail({
         <div className="lg:col-span-9 min-w-0">
           <div
             ref={railRef}
-            className="flex gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2"
+            className="flex gap-3.5 sm:gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 pb-1"
           >
             {newArrivals.map((product) => (
               <div
                 key={product.id}
-                className="w-[242px] sm:w-[258px] xl:w-[266px] shrink-0 snap-start"
+                className="w-[62vw] max-w-[228px] sm:w-[258px] sm:max-w-none xl:w-[266px] shrink-0 snap-start"
               >
                 <ProductCard
                   product={product}

@@ -79,12 +79,12 @@ export function Footer({ onSelectCollection, onOpenPolicy, onOpenTrade }: Footer
           <p className="text-[#555555] leading-relaxed max-w-sm font-light">
             Handmade Lambani &amp; Kasuti sarees directly from women artisans in Sandur, Karnataka.
           </p>
-          <div className="flex items-center gap-4 pt-1">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 pt-1">
             <a
               href={BRAND_CONTACT.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="nap-link text-[#111111]"
+              className="nap-link text-[#111111] whitespace-nowrap"
             >
               Instagram ({BRAND_CONTACT.instagramHandle})
             </a>
@@ -92,7 +92,7 @@ export function Footer({ onSelectCollection, onOpenPolicy, onOpenTrade }: Footer
               href={BRAND_CONTACT.facebookUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="nap-link text-[#111111]"
+              className="nap-link text-[#111111] whitespace-nowrap"
             >
               Facebook
             </a>
