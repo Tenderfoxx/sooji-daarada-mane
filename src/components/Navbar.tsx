@@ -76,22 +76,22 @@ export function Navbar({
         className="sticky top-0 z-40"
         onMouseLeave={() => setMegaMenu(null)}
       >
-        {/* Top Masthead Row: Exact 40px Left / 1fr Center / 40px Right on Mobile */}
+        {/* Top Masthead Row: Exact 36px Left / 1fr Center / 36px Right on Mobile (Fits cleanly down to 360px) */}
         <div className="relative z-20 glass-header border-b border-[#E6E3DD]">
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 sm:h-[78px] grid grid-cols-[40px_1fr_40px] lg:grid-cols-3 items-center gap-2 sm:gap-4">
-          {/* Left: Mobile Menu Button (40px) + Desktop Side Search Bar (auto-hides cleanly on scroll) */}
+          <div className="max-w-[1440px] mx-auto px-3 sm:px-8 h-16 sm:h-[78px] grid grid-cols-[36px_1fr_36px] lg:grid-cols-3 items-center gap-1.5 sm:gap-4">
+          {/* Left: Mobile Menu Button (36px) + Desktop Side Search Bar (auto-hides cleanly on scroll) */}
           <div className="flex items-center min-w-0">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
-              className="tactile-btn lg:hidden relative w-10 h-10 -ml-1.5 flex items-center justify-center text-[#141413] shrink-0 cursor-pointer"
+              className="tactile-btn lg:hidden relative w-9 h-9 -ml-1 flex items-center justify-center text-[#141413] shrink-0 cursor-pointer"
             >
               <Menu className="w-5 h-5" strokeWidth={1.6} />
               {bagCount > 0 && (
                 <span
                   aria-hidden="true"
-                  className="absolute top-2 right-1.5 w-2 h-2 rounded-full bg-[#141413]"
+                  className="absolute top-1.5 right-1 w-2 h-2 rounded-full bg-[#141413]"
                 />
               )}
             </button>
@@ -118,7 +118,7 @@ export function Navbar({
                     type="search"
                     value={searchInput}
                     onChange={(e) => setSearchInput(e.target.value)}
-                    placeholder="Search sarees, Kasuti, potlis..."
+                    placeholder="Search sarees, Kasuti..."
                     aria-label="Search products"
                     className="flex-1 min-w-0 h-full px-2.5 bg-transparent text-sm text-[#141413] placeholder:text-[#787570] focus:outline-none"
                   />
@@ -134,36 +134,43 @@ export function Navbar({
             </div>
           </div>
 
-          {/* Center: Mathematically Dead-Center Wordmark in Editorial Serif + Kannada */}
-          <div className="text-center min-w-0">
+          {/* Center: Official Brand Crest + Dead-Center Wordmark in Editorial Serif & Kannada */}
+          <div className="text-center min-w-0 overflow-hidden">
             <button
               type="button"
               onClick={() => openHomeSection('#hero')}
-              className="tactile-btn inline-flex flex-col items-center max-w-full cursor-pointer"
+              className="tactile-btn inline-flex items-center justify-center gap-2 sm:gap-3 max-w-full cursor-pointer"
             >
-              <span className="font-editorial text-[16px] min-[390px]:text-[17.5px] sm:text-[1.6rem] md:text-[1.8rem] tracking-[0.14em] sm:tracking-[0.18em] uppercase text-[#141413] leading-none whitespace-nowrap">
-                SOOJI DAARADA MANE
-              </span>
-              <span className="inline-flex items-center gap-1.5 sm:gap-2 mt-1 sm:mt-1.5 text-[10px] sm:text-[11px] tracking-[0.14em] sm:tracking-[0.2em] uppercase text-[#6E6B66] whitespace-nowrap">
-                <span className="font-kannada tracking-normal text-[11px] sm:text-xs text-[#54524E]">
-                  {BRAND_CONTACT.kannadaName}
+              <img
+                src={BRAND_CONTACT.logoUrl}
+                alt="Sooji Daarada Mane crest"
+                className="h-8 sm:h-11 w-auto object-contain shrink-0"
+              />
+              <span className="flex flex-col items-start sm:items-center min-w-0">
+                <span className="font-editorial text-[12.5px] min-[375px]:text-[13.5px] min-[405px]:text-[15px] sm:text-[1.45rem] md:text-[1.65rem] tracking-[0.08em] sm:tracking-[0.16em] uppercase text-[#141413] leading-none whitespace-nowrap">
+                  SOOJI DAARADA MANE
                 </span>
-                <span className="hidden sm:inline">·</span>
-                <span className="hidden sm:inline">Sandur, Karnataka</span>
+                <span className="inline-flex items-center gap-1.5 sm:gap-2 mt-1 text-[10px] sm:text-[11px] tracking-[0.12em] sm:tracking-[0.18em] uppercase text-[#6E6B66] whitespace-nowrap">
+                  <span className="font-kannada tracking-normal text-[10.5px] sm:text-xs text-[#54524E]">
+                    {BRAND_CONTACT.kannadaName}
+                  </span>
+                  <span className="hidden sm:inline">·</span>
+                  <span className="hidden sm:inline">Sandur, Karnataka</span>
+                </span>
               </span>
             </button>
           </div>
 
-          {/* Right: 40px Mirror Slot on Mobile (Clean Search trigger once scrolled) + Desktop Saved & Bag */}
+          {/* Right: 36px Mirror Slot on Mobile (Clean Search trigger once scrolled) + Desktop Saved & Bag */}
           <div className="flex items-center justify-end gap-5 shrink-0">
             {/* Mobile Right Mirror Slot — keeps logo 100% centered; reveals Search icon when bar hides */}
-            <div className="lg:hidden w-10 h-10 flex items-center justify-end">
+            <div className="lg:hidden w-9 h-9 flex items-center justify-end">
               <button
                 type="button"
                 onClick={() => onOpenSearch(searchInput.trim())}
                 aria-label="Open search"
                 tabIndex={isScrolled ? 0 : -1}
-                className={`tactile-btn w-10 h-10 -mr-1.5 flex items-center justify-center text-[#141413] transition-opacity duration-250 cursor-pointer ${
+                className={`tactile-btn w-9 h-9 -mr-1 flex items-center justify-center text-[#141413] transition-opacity duration-250 cursor-pointer ${
                   isScrolled ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
                 }`}
               >
@@ -221,7 +228,7 @@ export function Navbar({
                 type="search"
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
-                placeholder="Search sarees, Kasuti, potlis..."
+                placeholder="Search sarees, Kasuti..."
                 aria-label="Search products"
                 className="flex-1 min-w-0 h-full px-2.5 bg-transparent text-sm text-[#141413] placeholder:text-[#787570] focus:outline-none"
               />
@@ -447,13 +454,20 @@ export function Navbar({
           >
             <div>
               <div className="flex items-center justify-between pb-5 border-b border-[#E6E3DD]">
-                <div>
-                  <span className="block font-editorial text-base tracking-[0.14em] uppercase">
-                    Sooji Daarada Mane
-                  </span>
-                  <span className="block font-kannada text-xs text-[#6E6B66] mt-0.5">
-                    {BRAND_CONTACT.kannadaName}
-                  </span>
+                <div className="flex items-center gap-2.5">
+                  <img
+                    src={BRAND_CONTACT.logoUrl}
+                    alt="Sooji Daarada Mane crest"
+                    className="h-9 w-auto object-contain shrink-0"
+                  />
+                  <div>
+                    <span className="block font-editorial text-sm tracking-[0.12em] uppercase">
+                      Sooji Daarada Mane
+                    </span>
+                    <span className="block font-kannada text-xs text-[#6E6B66] mt-0.5">
+                      {BRAND_CONTACT.kannadaName}
+                    </span>
+                  </div>
                 </div>
                 <button
                   type="button"

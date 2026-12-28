@@ -33,12 +33,12 @@ export function JournalSection({ onModalStateChange }: JournalSectionProps) {
             </h2>
           </div>
 
-          {/* Horizontal Swipe Carousel on Mobile + 3-Col Grid on Desktop */}
-          <div className="mt-7 sm:mt-8 flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-4 -mx-4 px-4 pb-1 md:grid md:grid-cols-3 md:gap-7 lg:gap-8 md:mx-0 md:px-0 md:overflow-visible">
+          {/* Clean Frame-Fitted Cards on Mobile (Zero Sideways Sliding) + 3-Col Grid on Desktop */}
+          <div className="mt-7 sm:mt-8 grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-7 lg:gap-8">
             {JOURNAL_ARTICLES.map((article) => (
               <article
                 key={article.id}
-                className="group w-[82vw] max-w-[315px] shrink-0 snap-start md:w-auto md:max-w-none flex flex-col bg-[#FCFBFA] border border-[#E5E2DC]"
+                className="group flex flex-col bg-[#FCFBFA] border border-[#E5E2DC]"
               >
                 <button
                   type="button"

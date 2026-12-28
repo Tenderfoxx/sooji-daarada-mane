@@ -311,7 +311,7 @@ export function App() {
   const hasFloatingBagBar = bagCount > 0 && !anyOverlayOpen;
 
   return (
-    <div className="min-h-screen bg-[#F1EFE9] text-[#141413]">
+    <div className="min-h-screen w-full overflow-x-clip bg-[#F1EFE9] text-[#141413]">
       <Navbar
         activePage={activePage}
         bagCount={bagCount}
@@ -334,7 +334,7 @@ export function App() {
 
       {activePage === 'home' ? (
         /* === SPACE 1: PURE EDITORIAL HOME (MONOLOGUE + INDIVIDUAL SHOP NOW CARDS) === */
-        <main>
+        <main className="w-full overflow-x-clip">
           <HeroCinema
             onEnterShop={handleEnterShop}
             onScrollToStory={() => scrollToTarget('#manifesto')}
@@ -356,7 +356,7 @@ export function App() {
         </main>
       ) : (
         /* === SPACE 2: DEDICATED LUXURY SHOPPING SPACE (#/shop) === */
-        <main>
+        <main className="w-full overflow-x-clip">
           {/* Clean Shop Header Banner */}
           <div className="bg-[#F1EFE9] border-b border-[#E6E3DD]">
             <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-4 sm:py-5 flex flex-col md:flex-row md:items-center justify-between gap-3.5">

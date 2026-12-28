@@ -81,9 +81,16 @@ export function Footer({
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-11 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 text-sm">
         {/* Brand Identity */}
         <div className="lg:col-span-4 space-y-4">
-          <p className="font-editorial text-xl tracking-[0.16em] uppercase text-[#000000]">
-            {BRAND_CONTACT.brandName}
-          </p>
+          <div className="flex items-center gap-3">
+            <img
+              src={BRAND_CONTACT.logoUrl}
+              alt="Sooji Daarada Mane crest"
+              className="h-11 w-auto object-contain shrink-0"
+            />
+            <p className="font-editorial text-lg sm:text-xl tracking-[0.14em] uppercase text-[#000000]">
+              {BRAND_CONTACT.brandName}
+            </p>
+          </div>
           <p className="text-[#555555] leading-relaxed max-w-sm font-light">
             Handmade Lambani &amp; Kasuti sarees directly from women artisans in Sandur, Karnataka.
           </p>

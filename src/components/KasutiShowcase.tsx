@@ -38,18 +38,18 @@ export function KasutiShowcase({ onEnterShop, onQuickView }: KasutiShowcaseProps
           </button>
         </div>
 
-        {/* Silky Horizontal Swipe Carousel on Mobile + 3-Col Studio Grid on Desktop */}
-        <div className="mt-7 sm:mt-8 flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-4 -mx-4 px-4 pb-1 md:grid md:grid-cols-3 md:gap-6 lg:gap-8 md:mx-0 md:px-0 md:overflow-visible">
+        {/* Clean Frame-Fitted Cards on Mobile (Zero Sideways Sliding) + 3-Col Studio Grid on Desktop */}
+        <div className="mt-7 sm:mt-8 grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6 lg:gap-8">
           {kasutiPieces.map((piece) => (
             <article
               key={piece.id}
-              className="group w-[80vw] max-w-[310px] shrink-0 snap-start md:w-auto md:max-w-none flex flex-col bg-[#FCFBFA] border border-[#E6E3DD] transition-colors duration-300 hover:border-[#C5C0B6]"
+              className="group flex flex-col bg-[#FCFBFA] border border-[#E6E3DD] transition-colors duration-300 hover:border-[#C5C0B6]"
             >
               <button
                 type="button"
                 onClick={() => onQuickView(piece)}
                 aria-label={`Inspect ${piece.name}`}
-                className="relative aspect-[3/3.8] md:aspect-[3/4.05] w-full bg-[#EFECE5] overflow-hidden text-left cursor-pointer"
+                className="relative aspect-[4/4.15] md:aspect-[3/4.05] w-full bg-[#EFECE5] overflow-hidden text-left cursor-pointer"
               >
                 <SafeImage
                   src={piece.image}

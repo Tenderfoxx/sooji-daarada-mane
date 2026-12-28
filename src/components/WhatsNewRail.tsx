@@ -77,7 +77,7 @@ export function WhatsNewRail({
         <div className="lg:col-span-9 min-w-0">
           <div
             ref={railRef}
-            className="flex gap-3.5 sm:gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 pb-1"
+            className="flex gap-3.5 sm:gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-1"
           >
             {newArrivals.map((product) => (
               <div

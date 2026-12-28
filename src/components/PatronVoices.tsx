@@ -8,6 +8,7 @@ interface PatronVoicesProps {
   onQuickView: (product: Product) => void;
 }
 
+// Actual Full-Resolution Client Photographs from Official soojidaara.in Testimonials
 const REVIEW_VISUALS: Record<
   string,
   {
@@ -20,44 +21,44 @@ const REVIEW_VISUALS: Record<
 > = {
   't-shefali': {
     productId: 'sdm-ls-01',
-    image: 'https://soojidaara.in/cdn/shop/files/IMG_4548.jpg?v=1797074589',
-    fallback: 'https://soojidaara.in/cdn/shop/files/DSC00076.jpg?v=1772876164',
-    objectPosition: 'center 18%',
+    image: 'https://soojidaara.in/cdn/shop/files/IMG_1088.jpg?v=1772879407',
+    fallback: 'https://soojidaara.in/cdn/shop/files/IMG_4548.jpg?v=1797074589',
+    objectPosition: '55% 10%',
     shortName: 'Shefali',
   },
   't-poongothai': {
     productId: 'sdm-jp-02',
-    image: 'https://soojidaara.in/cdn/shop/files/IMG_4762.jpg?v=1796894274',
-    fallback: 'https://soojidaara.in/cdn/shop/files/IMG_4764.jpg?v=1796894274',
-    objectPosition: 'center center',
+    image: 'https://soojidaara.in/cdn/shop/files/IMG_1010_efcbe881-9b59-4f47-8238-85ec2deab643.jpg?v=1772878105',
+    fallback: 'https://soojidaara.in/cdn/shop/files/IMG_4762.jpg?v=1796894274',
+    objectPosition: '50% 38%',
     shortName: 'Poongothai',
   },
   't-rama': {
     productId: 'sdm-ls-02',
-    image: 'https://soojidaara.in/cdn/shop/files/IMG_4567.jpg?v=1797075464',
-    fallback: 'https://soojidaara.in/cdn/shop/files/IMG_4563.jpg?v=1797075461',
-    objectPosition: 'center 18%',
+    image: 'https://soojidaara.in/cdn/shop/files/IMG_1007_b35511dd-5ca7-45c2-8774-7a38bf034ee6.jpg?v=1772877956',
+    fallback: 'https://soojidaara.in/cdn/shop/files/IMG_4567.jpg?v=1797075464',
+    objectPosition: '42% 0%',
     shortName: 'Rama',
   },
   't-bijoya': {
     productId: 'sdm-il-02',
-    image: 'https://soojidaara.in/cdn/shop/files/WhatsAppImage2026-12-04at11.12.27_1.jpg?v=1796470553',
+    image: 'https://soojidaara.in/cdn/shop/files/IMG_1004_7318fb1a-c77f-47d7-8685-13d4285e1aff.jpg?v=1772878146',
     fallback: 'https://soojidaara.in/cdn/shop/files/DSC00287.jpg?v=1772876047',
-    objectPosition: 'center 18%',
+    objectPosition: 'center top',
     shortName: 'Bijoya',
   },
   't-shital': {
     productId: 'sdm-bs-02',
-    image: 'https://soojidaara.in/cdn/shop/files/IMG_4741.jpg?v=1796992438',
-    fallback: 'https://soojidaara.in/cdn/shop/files/IMG_4737.jpg?v=1796992965',
-    objectPosition: 'center 22%',
+    image: 'https://soojidaara.in/cdn/shop/files/IMG_1022_02ab839d-07b2-4b6c-b24e-622e50dff2a9.jpg?v=1772878258',
+    fallback: 'https://soojidaara.in/cdn/shop/files/IMG_4741.jpg?v=1796992438',
+    objectPosition: '50% 25%',
     shortName: 'Shital',
   },
   't-malavika': {
     productId: 'sdm-ks-06',
-    image: 'https://soojidaara.in/cdn/shop/files/WhatsAppImage2026-12-04at11.11.36_1.jpg?v=1796710299',
-    fallback: 'https://soojidaara.in/cdn/shop/files/IMG_4302.jpg?v=1796886745',
-    objectPosition: 'center 16%',
+    image: 'https://soojidaara.in/cdn/shop/files/IMG_1153.jpg?v=1772879017',
+    fallback: 'https://soojidaara.in/cdn/shop/files/WhatsAppImage2026-12-04at11.11.36_1.jpg?v=1796710299',
+    objectPosition: '50% 18%',
     shortName: 'Malavika',
   },
 };
@@ -128,7 +129,7 @@ export function PatronVoices({ onQuickView }: PatronVoicesProps) {
               type="button"
               onClick={() => onQuickView(matchedProduct)}
               aria-label={`View ${matchedProduct.name}`}
-              className="group relative aspect-[4/3.5] sm:aspect-[4/4.1] lg:aspect-[4/4.4] w-full bg-[#EFECE5] overflow-hidden text-left cursor-pointer"
+              className="group relative aspect-[4/4.35] sm:aspect-[4/4.3] lg:aspect-[4/4.5] w-full bg-[#EFECE5] overflow-hidden text-left cursor-pointer"
             >
               {TESTIMONIALS.map((item, idx) => {
                 const visual = REVIEW_VISUALS[item.id] ?? REVIEW_VISUALS['t-shefali'];
@@ -145,10 +146,10 @@ export function PatronVoices({ onQuickView }: PatronVoicesProps) {
                     <SafeImage
                       src={visual.image}
                       fallbackSrc={visual.fallback}
-                      alt={item.pieceAcquired}
+                      alt={`${item.author} wearing Sooji Daarada Mane`}
                       objectPosition={visual.objectPosition}
                       loading="eager"
-                      className="editorial-img-zoom w-full h-full object-cover brightness-[1.02] contrast-[1.06] saturate-[1.08]"
+                      className="editorial-img-zoom w-full h-full object-cover brightness-[1.02] contrast-[1.04] saturate-[1.05]"
                     />
                   </div>
                 );

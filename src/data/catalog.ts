@@ -69,6 +69,8 @@ export interface Product {
 export const BRAND_CONTACT = {
   brandName: 'Sooji Daarada Mane',
   kannadaName: 'ಸೂಜಿ ದಾರದ ಮನೆ',
+  logoUrl:
+    'https://soojidaara.in/cdn/shop/files/Sooji_Daara_Logo_81074b88-0d18-4d49-a98e-84b436c702d8.png?v=1713863557',
   meaning: 'The House of Needle & Thread',
   tagline: 'Soul of Tribe · Sandur, Karnataka',
   phoneDisplay: '+91 79759 10749',

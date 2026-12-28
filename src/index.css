@@ -28,13 +28,16 @@
     background-color: #f1efe9;
     color: var(--ink);
     scroll-behavior: auto;
+    overflow-x: clip;
+    max-width: 100%;
     overscroll-behavior-y: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
+    max-width: 100%;
     background-color: #f1efe9;
     color: var(--ink);
     overscroll-behavior-y: none;
