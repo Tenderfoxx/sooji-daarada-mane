@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+:root {
+  /* Fine-Art Matte Cotton White Palette */
+  --canvas: #f8f7f4;
+  --surface: #f1efe9;
+  --surface-elevated: #fcfbfa;
+  --ink: #141413;
+  --ink-secondary: #54524e;
+  --ink-muted: #787570;
+  --hairline: #e6e3dd;
+  --hairline-strong: #cfcbc3;
+
+  /* Emil Kowalski & Apple Fluid Motion Curves */
+  --ease-out-fluid: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Editorial Fashion Typography */
+  --font-editorial: "Bodoni Moda", "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-kannada: "Noto Serif Kannada", serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--canvas);
+    color: var(--ink);
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--canvas);
+    color: var(--ink);
+  }
+
+  ::selection {
+    background: #141413;
+    color: #f8f7f4;
+  }
+}
+
+/* Subtle Tactile Matte Cotton Paper Finish */
+.matte-canvas {
+  background-color: #f8f7f4;
+  background-image: radial-gradient(rgba(20, 20, 19, 0.025) 0.5px, transparent 0.5px);
+  background-size: 16px 16px;
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+  letter-spacing: -0.02em;
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+  letter-spacing: -0.025em;
+}
+
+.font-kannada {
+  font-family: var(--font-kannada);
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.tactile-btn {
+  transition:
+    transform 140ms var(--ease-out-fluid),
+    background-color 240ms var(--ease-out-fluid),
+    border-color 240ms var(--ease-out-fluid),
+    color 240ms var(--ease-out-fluid),
+    opacity 240ms var(--ease-out-fluid);
+}
+
+.tactile-btn:active {
+  transform: scale(0.97);
+}
+
+.nap-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding-bottom: 4px;
+  border-bottom: 1px solid currentColor;
+  transition: opacity 200ms var(--ease-out-fluid), transform 140ms var(--ease-out-fluid);
+}
+
+.nap-link:hover {
+  opacity: 0.62;
+}
+
+.nap-link:active {
+  transform: scale(0.97);
+}
+
+.glass-header {
+  background: rgba(248, 247, 244, 0.94);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+
+@keyframes modalReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drawerSlideIn {
+  from {
+    opacity: 0.5;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes stitchPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.55);
+    opacity: 0.1;
+  }
+}
+
+.animate-modal-reveal {
+  animation: modalReveal 320ms var(--ease-out-fluid) both;
+}
+
+.animate-backdrop-fade {
+  animation: backdropFade 240ms var(--ease-out-fluid) both;
+}
+
+.animate-drawer-in {
+  animation: drawerSlideIn 380ms var(--ease-expo-out) both;
+}
+
+.animate-stitch-pulse {
+  animation: stitchPulse 2.3s var(--ease-out-fluid) infinite;
+}
+
+.editorial-img-zoom {
+  transition: transform 750ms var(--ease-out-fluid);
+}
+
+.group:hover .editorial-img-zoom {
+  transform: scale(1.035);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f8f7f4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cfcbc3;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #141413;
+}
