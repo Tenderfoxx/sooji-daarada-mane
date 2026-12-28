@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Star } from 'lucide-react';
 import { PRODUCTS, Product } from '../data/catalog';
 import { TESTIMONIALS } from '../data/editorial';
 import { SafeImage } from './SafeImage';
@@ -8,220 +8,218 @@ interface PatronVoicesProps {
   onQuickView: (product: Product) => void;
 }
 
-// 100% Real Full-Res Non-AI Brand Photography Matched to Each Collector
-const PATRON_VISUALS: Record<
+const REVIEW_VISUALS: Record<
   string,
   {
     productId: string;
     image: string;
     fallback: string;
     objectPosition: string;
-    initials: string;
+    shortName: string;
   }
 > = {
   't-shefali': {
     productId: 'sdm-ls-01',
     image: 'https://soojidaara.in/cdn/shop/files/IMG_4548.jpg?v=1797074589',
-    fallback: 'https://soojidaara.in/cdn/shop/files/DSC00092.jpg?v=1772876157',
-    objectPosition: 'center 20%',
-    initials: 'SV',
+    fallback: 'https://soojidaara.in/cdn/shop/files/DSC00076.jpg?v=1772876164',
+    objectPosition: 'center 18%',
+    shortName: 'Shefali',
   },
   't-poongothai': {
     productId: 'sdm-jp-02',
     image: 'https://soojidaara.in/cdn/shop/files/IMG_4762.jpg?v=1796894274',
     fallback: 'https://soojidaara.in/cdn/shop/files/IMG_4764.jpg?v=1796894274',
     objectPosition: 'center center',
-    initials: 'PV',
+    shortName: 'Poongothai',
   },
   't-rama': {
     productId: 'sdm-ls-02',
     image: 'https://soojidaara.in/cdn/shop/files/IMG_4567.jpg?v=1797075464',
     fallback: 'https://soojidaara.in/cdn/shop/files/IMG_4563.jpg?v=1797075461',
-    objectPosition: 'center 20%',
-    initials: 'RS',
+    objectPosition: 'center 18%',
+    shortName: 'Rama',
   },
   't-bijoya': {
     productId: 'sdm-il-02',
     image: 'https://soojidaara.in/cdn/shop/files/WhatsAppImage2026-12-04at11.12.27_1.jpg?v=1796470553',
     fallback: 'https://soojidaara.in/cdn/shop/files/DSC00287.jpg?v=1772876047',
     objectPosition: 'center 18%',
-    initials: 'BR',
+    shortName: 'Bijoya',
   },
   't-shital': {
     productId: 'sdm-bs-02',
     image: 'https://soojidaara.in/cdn/shop/files/IMG_4741.jpg?v=1796992438',
-    fallback: 'https://soojidaara.in/cdn/shop/files/IMG_4716.jpg?v=1796987223',
+    fallback: 'https://soojidaara.in/cdn/shop/files/IMG_4737.jpg?v=1796992965',
     objectPosition: 'center 22%',
-    initials: 'SS',
+    shortName: 'Shital',
   },
   't-malavika': {
-    productId: 'sdm-ls-04',
-    image: 'https://soojidaara.in/cdn/shop/files/IMG_4106_600x.jpg?v=1796891443',
-    fallback: 'https://soojidaara.in/cdn/shop/files/IMG_4210.jpg?v=1796816902',
-    objectPosition: 'center 20%',
-    initials: 'MR',
+    productId: 'sdm-ks-06',
+    image: 'https://soojidaara.in/cdn/shop/files/WhatsAppImage2026-12-04at11.11.36_1.jpg?v=1796710299',
+    fallback: 'https://soojidaara.in/cdn/shop/files/IMG_4302.jpg?v=1796886745',
+    objectPosition: 'center 16%',
+    shortName: 'Malavika',
   },
 };
 
 export function PatronVoices({ onQuickView }: PatronVoicesProps) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const activePatron = TESTIMONIALS[activeIndex];
-  const activeVisual = PATRON_VISUALS[activePatron.id] ?? PATRON_VISUALS['t-shefali'];
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % TESTIMONIALS.length);
+    }, 6800);
+    return () => window.clearInterval(timer);
+  }, [paused, activeIndex]);
+
+  const handlePrev = () =>
+    setActiveIndex((prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
+  const handleNext = () => setActiveIndex((prev) => (prev + 1) % TESTIMONIALS.length);
+
+  const activeReview = TESTIMONIALS[activeIndex];
+  const activeVisual = REVIEW_VISUALS[activeReview.id] ?? REVIEW_VISUALS['t-shefali'];
   const matchedProduct = PRODUCTS.find((p) => p.id === activeVisual.productId) ?? PRODUCTS[0];
 
   return (
     <section
       id="patron-letters"
-      className="py-14 sm:py-18 lg:py-20 bg-[#F1EFE9] text-[#141413] border-b border-[#E6E3DD]"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      className="py-14 sm:py-16 lg:py-20 bg-[#F1EFE9] text-[#141413] border-b border-[#E6E3DD]"
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-8 border-b border-[#DFDCD5]">
-          <h2 className="font-editorial text-3xl sm:text-[2.65rem] text-[#141413] leading-tight">
-            Worn &amp; Cherished
+        {/* Clean Header Bar */}
+        <div className="flex items-end justify-between gap-4 pb-7 border-b border-[#DFDCD5]">
+          <h2 className="font-editorial text-3xl sm:text-[2.75rem] text-[#141413] leading-tight">
+            Client Reviews
           </h2>
-          <p className="max-w-md text-xs sm:text-sm text-[#54524E] leading-relaxed font-light">
-            Real notes from collectors across Pune, Colombo, Bengaluru, Chennai, Mumbai, and
-            Hyderabad. Select any note to see the piece behind it.
-          </p>
+
+          <div className="flex items-center gap-3">
+            <span className="font-editorial text-base text-[#54524E] tabular-nums mr-2">
+              {String(activeIndex + 1).padStart(2, '0')} / {String(TESTIMONIALS.length).padStart(2, '0')}
+            </span>
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Previous review"
+              className="tactile-btn w-11 h-11 bg-[#FCFBFA] border border-[#D4D0C8] flex items-center justify-center text-[#141413] hover:bg-[#141413] hover:text-[#F8F7F4] hover:border-[#141413] cursor-pointer"
+            >
+              <ArrowLeft className="w-4 h-4" strokeWidth={1.6} />
+            </button>
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Next review"
+              className="tactile-btn w-11 h-11 bg-[#FCFBFA] border border-[#D4D0C8] flex items-center justify-center text-[#141413] hover:bg-[#141413] hover:text-[#F8F7F4] hover:border-[#141413] cursor-pointer"
+            >
+              <ArrowRight className="w-4 h-4" strokeWidth={1.6} />
+            </button>
+          </div>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-start">
-          {/* Left 5 Cols — Live Cross-Dissolving Real Piece Portrait */}
-          <div className="lg:col-span-5 lg:sticky lg:top-[132px]">
-            <div className="bg-[#FCFBFA] border border-[#E5E2DC] p-3.5 sm:p-4">
-              <div className="relative aspect-[4/4.85] bg-[#1C1A18] overflow-hidden">
-                {TESTIMONIALS.map((item, idx) => {
-                  const vis = PATRON_VISUALS[item.id] ?? PATRON_VISUALS['t-shefali'];
-                  const isActive = idx === activeIndex;
-                  return (
-                    <div
-                      key={item.id}
-                      className={`absolute inset-0 transition-opacity duration-600 ease-out ${
-                        isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
-                      }`}
-                    >
-                      <SafeImage
-                        src={vis.image}
-                        fallbackSrc={vis.fallback}
-                        alt={item.pieceAcquired}
-                        objectPosition={vis.objectPosition}
-                        loading="eager"
-                        className="w-full h-full object-cover contrast-[1.07] saturate-[1.08]"
-                      />
-                    </div>
-                  );
-                })}
-              </div>
+        {/* Sculpted Editorial Lookbook Review Stage */}
+        <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          {/* Left 5 Cols — Full-Bleed Real Piece Portrait */}
+          <div className="lg:col-span-5 flex flex-col bg-[#FCFBFA] border border-[#E6E3DD]">
+            <button
+              type="button"
+              onClick={() => onQuickView(matchedProduct)}
+              aria-label={`View ${matchedProduct.name}`}
+              className="group relative aspect-[4/4.4] w-full bg-[#EFECE5] overflow-hidden text-left cursor-pointer"
+            >
+              {TESTIMONIALS.map((item, idx) => {
+                const visual = REVIEW_VISUALS[item.id] ?? REVIEW_VISUALS['t-shefali'];
+                const isActive = idx === activeIndex;
+                return (
+                  <div
+                    key={item.id}
+                    className={`absolute inset-0 transition-all duration-700 ease-out ${
+                      isActive
+                        ? 'opacity-100 scale-100 z-10'
+                        : 'opacity-0 scale-[1.03] z-0 pointer-events-none'
+                    }`}
+                  >
+                    <SafeImage
+                      src={visual.image}
+                      fallbackSrc={visual.fallback}
+                      alt={item.pieceAcquired}
+                      objectPosition={visual.objectPosition}
+                      loading="eager"
+                      className="editorial-img-zoom w-full h-full object-cover brightness-[1.02] contrast-[1.06] saturate-[1.08]"
+                    />
+                  </div>
+                );
+              })}
+            </button>
 
-              <div className="pt-5 pb-2 px-1.5 flex items-end justify-between gap-4">
-                <div className="min-w-0">
-                  <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-[#787570]">
-                    {activePatron.author.split('-')[0]} · {activePatron.location}
-                  </p>
-                  <p className="mt-1.5 font-serif-display text-2xl text-[#141413] truncate">
-                    {activePatron.pieceAcquired}
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => onQuickView(matchedProduct)}
-                  className="tactile-btn shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#141413] text-[#F8F7F4] text-[10px] font-semibold uppercase tracking-[0.16em] hover:bg-[#333230] cursor-pointer"
-                >
-                  <span>Inspect</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.6} />
-                </button>
-              </div>
+            <div className="px-6 py-4 flex items-center justify-between gap-4 border-t border-[#ECE9E2]">
+              <p className="font-editorial text-lg text-[#141413] truncate">
+                {activeReview.pieceAcquired}
+              </p>
+              <button
+                type="button"
+                onClick={() => onQuickView(matchedProduct)}
+                className="nap-link text-[#141413] shrink-0 cursor-pointer"
+              >
+                <span>View Piece</span>
+                <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.6} />
+              </button>
             </div>
           </div>
 
-          {/* Right 7 Cols — 6 Uniform Matte Collector Cards (Tight, Sculpted Spacing) */}
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {TESTIMONIALS.map((item, idx) => {
-              const isSelected = idx === activeIndex;
-              const vis = PATRON_VISUALS[item.id] ?? PATRON_VISUALS['t-shefali'];
-              const linkedProduct = PRODUCTS.find((p) => p.id === vis.productId) ?? PRODUCTS[0];
+          {/* Right 7 Cols — Giant Airy Magazine Pull-Quote Stage */}
+          <div className="lg:col-span-7 bg-[#FCFBFA] border border-[#E6E3DD] p-7 sm:p-10 lg:p-14 flex flex-col justify-between gap-10">
+            <div key={activeReview.id} className="animate-modal-reveal">
+              {/* Crisp 5-Star Rating */}
+              <div className="flex items-center gap-1.5 text-[#141413]" aria-label="5 out of 5 stars">
+                {Array.from({ length: 5 }).map((_, starIdx) => (
+                  <Star
+                    key={starIdx}
+                    className="w-4 h-4 fill-[#141413] text-[#141413]"
+                    strokeWidth={1.5}
+                  />
+                ))}
+              </div>
 
-              return (
-                <article
-                  key={item.id}
-                  onClick={() => setActiveIndex(idx)}
-                  onMouseEnter={() => setActiveIndex(idx)}
-                  className={`tactile-btn p-6 border flex flex-col justify-between cursor-pointer transition-all duration-300 ${
-                    isSelected
-                      ? 'bg-[#141413] text-[#F8F7F4] border-[#141413]'
-                      : 'bg-[#FCFBFA] text-[#141413] border-[#E5E2DC] hover:border-[#BDB9B0]'
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-3 mb-5">
-                      <div className="flex items-center gap-3 min-w-0">
-                        <span
-                          className={`w-9 h-9 rounded-full flex items-center justify-center font-editorial text-xs shrink-0 transition-colors ${
-                            isSelected
-                              ? 'bg-[#F8F7F4] text-[#141413]'
-                              : 'bg-[#F1EFE9] text-[#141413]'
-                          }`}
-                        >
-                          {vis.initials}
-                        </span>
-                        <div className="min-w-0">
-                          <p className="text-xs font-semibold tracking-[0.04em] truncate">
-                            {item.author}
-                          </p>
-                          <p
-                            className={`text-[10px] uppercase tracking-[0.16em] truncate mt-0.5 ${
-                              isSelected ? 'text-[#C8C5BE]' : 'text-[#787570]'
-                            }`}
-                          >
-                            {item.location}
-                          </p>
-                        </div>
-                      </div>
+              {/* Giant Clean Editorial Pull-Quote */}
+              <blockquote className="mt-7 font-serif-display italic font-light text-2xl sm:text-3xl lg:text-[2.15rem] leading-[1.38] text-[#141413]">
+                “{activeReview.quote}”
+              </blockquote>
 
-                      <span className="text-[10px] font-medium tracking-[0.18em] shrink-0 text-[#A6A29A]">
-                        0{idx + 1}
-                      </span>
-                    </div>
+              {/* Clean Author Signature */}
+              <div className="mt-8 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <p className="font-editorial text-xl sm:text-2xl text-[#141413]">
+                  {activeReview.author}
+                </p>
+                <span className="text-sm text-[#6E6B66]">{activeReview.location}</span>
+              </div>
+            </div>
 
-                    <blockquote
-                      className={`font-serif-display text-[1.22rem] leading-[1.52] font-light ${
-                        isSelected ? 'text-[#F8F7F4]' : 'text-[#1F1E1C]'
-                      }`}
-                    >
-                      “{item.quote}”
-                    </blockquote>
-                  </div>
-
-                  <div
-                    className={`mt-6 pt-4 border-t flex items-center justify-between gap-2 ${
-                      isSelected ? 'border-white/12' : 'border-[#ECE9E3]'
-                    }`}
-                  >
-                    <span
-                      className={`text-[10px] uppercase tracking-[0.14em] truncate ${
-                        isSelected ? 'text-[#C8C5BE]' : 'text-[#787570]'
-                      }`}
-                    >
-                      {item.pieceAcquired}
-                    </span>
-
+            {/* Interactive Patron Switcher Strip */}
+            <div className="pt-6 border-t border-[#ECE9E2]">
+              <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                {TESTIMONIALS.map((item, idx) => {
+                  const visual = REVIEW_VISUALS[item.id];
+                  const isActive = idx === activeIndex;
+                  return (
                     <button
+                      key={item.id}
                       type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onQuickView(linkedProduct);
-                      }}
-                      className={`text-[10px] font-semibold uppercase tracking-[0.14em] shrink-0 underline underline-offset-4 cursor-pointer ${
-                        isSelected ? 'text-[#F8F7F4]' : 'text-[#141413]'
+                      onClick={() => setActiveIndex(idx)}
+                      className={`tactile-btn py-2.5 px-2 text-center border text-xs font-medium transition-all cursor-pointer truncate ${
+                        isActive
+                          ? 'bg-[#141413] text-[#F8F7F4] border-[#141413]'
+                          : 'bg-[#F8F7F4] text-[#54524E] border-[#E6E3DD] hover:border-[#141413] hover:text-[#141413]'
                       }`}
                     >
-                      View
+                      {visual?.shortName ?? item.author.split(' ')[0]}
                     </button>
-                  </div>
-                </article>
-              );
-            })}
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
       </div>

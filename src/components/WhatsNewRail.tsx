@@ -39,9 +39,9 @@ export function WhatsNewRail({
             <h2 className="font-editorial text-3xl sm:text-4xl font-normal text-[#141413] leading-tight">
               What&apos;s New
             </h2>
-            <p className="mt-4 text-xs sm:text-[13px] leading-[1.85] text-[#54524E] font-light">
-              Fresh off our Sandur stitching frames and North Karnataka pit looms. Each drape is
-              hand-counted individually, with rarely more than a single one-of-one edition.
+            <p className="mt-4 text-sm leading-[1.8] text-[#54524E] font-light">
+              Fresh off our Sandur looms and embroidery frames. Made slowly by hand in small,
+              one-of-a-kind runs.
             </p>
 
             <button
@@ -49,7 +49,7 @@ export function WhatsNewRail({
               onClick={onShopAll}
               className="nap-link mt-7 text-[#141413] cursor-pointer"
             >
-              Explore All {PRODUCTS.length} Works
+              Shop All {PRODUCTS.length} Pieces
             </button>
           </div>
 

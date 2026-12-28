@@ -24,15 +24,13 @@ export function Footer({ onSelectCollection, onOpenPolicy, onOpenTrade }: Footer
     <footer className="bg-[#F1EFE9] text-[#141413] border-t border-[#E6E3DD]">
       {/* Newsletter Sign-Up Strip */}
       <div className="bg-[#FCFBFA] border-b border-[#E6E3DD]">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-9 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="max-w-[1440px] mx-auto pl-4 pr-4 sm:pl-8 sm:pr-14 lg:pl-8 lg:pr-16 py-9 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-6">
-            <p className="eyebrow text-[#767676]">Early Access · One-of-One Drops</p>
-            <h3 className="mt-1.5 font-editorial text-2xl sm:text-3xl text-[#000000]">
-              Be First to View New Sandur Handlooms
+            <h3 className="font-editorial text-2xl sm:text-3xl text-[#141413]">
+              New Drops, First
             </h3>
-            <p className="mt-1.5 text-xs text-[#666666] max-w-lg">
-              Receive quiet preview notes whenever fresh GI 134 Lambani and Kasuti Kanjivaram
-              editions leave our stitching frames.
+            <p className="mt-2 text-sm text-[#54524E] max-w-lg font-light">
+              Get a quiet note whenever new handmade Lambani and Kasuti silk pieces arrive.
             </p>
           </div>
 
@@ -57,11 +55,11 @@ export function Footer({ onSelectCollection, onOpenPolicy, onOpenTrade }: Footer
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email address"
-                  className="flex-1 px-4 py-3.5 bg-white border border-[#CCCCCC] text-xs text-[#111111] focus:outline-none focus:border-[#111111]"
+                  className="flex-1 px-4 py-3.5 bg-white border border-[#CCCCCC] text-sm text-[#111111] focus:outline-none focus:border-[#111111]"
                 />
                 <button
                   type="submit"
-                  className="tactile-btn px-7 py-3.5 bg-[#111111] text-white text-[11px] font-semibold uppercase tracking-[0.18em] hover:bg-[#333333] cursor-pointer whitespace-nowrap"
+                  className="tactile-btn px-7 py-3.5 bg-[#111111] text-white text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[#333333] cursor-pointer whitespace-nowrap"
                 >
                   Sign Up
                 </button>
@@ -72,18 +70,14 @@ export function Footer({ onSelectCollection, onOpenPolicy, onOpenTrade }: Footer
       </div>
 
       {/* Architectural 4-Column Luxury Retail Directory */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-11 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 text-xs">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-11 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 text-sm">
         {/* Brand Identity */}
         <div className="lg:col-span-4 space-y-4">
-          <div>
-            <p className="font-editorial text-xl tracking-[0.16em] uppercase text-[#000000]">
-              {BRAND_CONTACT.brandName}
-            </p>
-            <p className="font-kannada text-xs text-[#666666] mt-1">{BRAND_CONTACT.kannadaName}</p>
-          </div>
-          <p className="text-[#555555] leading-relaxed max-w-sm">
-            The House of Needle &amp; Thread in Sandur, Karnataka, connecting rural Banjara &amp;
-            Kasuti women artisans directly with modern heirloom wardrobes worldwide.
+          <p className="font-editorial text-xl tracking-[0.16em] uppercase text-[#000000]">
+            {BRAND_CONTACT.brandName}
+          </p>
+          <p className="text-[#555555] leading-relaxed max-w-sm font-light">
+            Handmade Lambani &amp; Kasuti sarees directly from women artisans in Sandur, Karnataka.
           </p>
           <div className="flex items-center gap-4 pt-1">
             <a
@@ -105,10 +99,10 @@ export function Footer({ onSelectCollection, onOpenPolicy, onOpenTrade }: Footer
           </div>
         </div>
 
-        {/* Departments */}
+        {/* Collections */}
         <div className="lg:col-span-3">
-          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#111111] mb-4">
-            Departments
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#111111] mb-4">
+            Collections
           </p>
           <ul className="space-y-2.5 text-[#555555]">
             {COLLECTIONS.map((col) => (
@@ -134,10 +128,10 @@ export function Footer({ onSelectCollection, onOpenPolicy, onOpenTrade }: Footer
           </ul>
         </div>
 
-        {/* Customer Care */}
+        {/* Help */}
         <div className="lg:col-span-2">
-          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#111111] mb-4">
-            Client Services
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#111111] mb-4">
+            Help
           </p>
           <ul className="space-y-2.5 text-[#555555]">
             <li>
@@ -188,10 +182,10 @@ export function Footer({ onSelectCollection, onOpenPolicy, onOpenTrade }: Footer
           </ul>
         </div>
 
-        {/* Contact Sandur House */}
+        {/* Contact */}
         <div className="lg:col-span-3">
-          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#111111] mb-4">
-            Sandur Atelier
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#111111] mb-4">
+            Visit Us
           </p>
           <div className="space-y-2.5 text-[#555555] leading-relaxed">
             <p>{BRAND_CONTACT.address}</p>
@@ -217,10 +211,10 @@ export function Footer({ onSelectCollection, onOpenPolicy, onOpenTrade }: Footer
 
       {/* Bottom Legal Bar — Generous right clearance so floating Concierge button never overlaps */}
       <div className="border-t border-[#E6E3DD] bg-[#F8F7F4]">
-        <div className="max-w-[1440px] mx-auto pl-4 pr-4 sm:pl-8 sm:pr-44 lg:pl-8 lg:pr-48 py-5 pb-20 sm:pb-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#767676]">
+        <div className="max-w-[1440px] mx-auto pl-4 pr-4 sm:pl-8 sm:pr-44 lg:pl-8 lg:pr-48 py-5 pb-20 sm:pb-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#6E6B66]">
           <p>© {new Date().getFullYear()} {BRAND_CONTACT.brandName}. Sandur, Karnataka.</p>
-          <p className="uppercase tracking-[0.14em] text-[10px]">
-            Direct Women Artisan Collective · GI 134 Handloom
+          <p className="uppercase tracking-[0.12em]">
+            Handmade in Karnataka · GI 134
           </p>
         </div>
       </div>

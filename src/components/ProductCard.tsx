@@ -33,7 +33,7 @@ export function ProductCard({
             alt={product.name}
             objectPosition={product.objectPosition}
             loading="eager"
-            className="editorial-img-zoom w-full h-full object-cover contrast-[1.05] saturate-[1.06]"
+            className="editorial-img-zoom w-full h-full object-cover brightness-[1.02] contrast-[1.06] saturate-[1.09]"
           />
           {product.secondaryImage && (
             <SafeImage
@@ -41,7 +41,7 @@ export function ProductCard({
               fallbackSrc={product.fallbackImage}
               alt={`${product.name} alternate view`}
               objectPosition={product.objectPosition}
-              className="absolute inset-0 w-full h-full object-cover contrast-[1.05] saturate-[1.06] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+              className="absolute inset-0 w-full h-full object-cover brightness-[1.02] contrast-[1.06] saturate-[1.09] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
             />
           )}
         </button>
@@ -80,28 +80,22 @@ export function ProductCard({
         </div>
       </div>
 
-      {/* Serene Editorial Caption Beneath Frame */}
+      {/* Clean Editorial Caption Beneath Frame — Zero Micro-Subtitles */}
       <div className="pt-4 flex-1 flex flex-col justify-between">
-        <div>
-          <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-[#888888]">
-            {product.craftTechnique}
-          </p>
-
-          <button
-            type="button"
-            onClick={() => onQuickView(product)}
-            className="mt-1.5 block text-left font-serif-display text-[1.18rem] leading-[1.3] text-[#111111] hover:opacity-65 transition-opacity line-clamp-2 cursor-pointer"
-          >
-            {product.name}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => onQuickView(product)}
+          className="block text-left font-serif-display text-[1.22rem] leading-[1.3] text-[#111111] hover:opacity-65 transition-opacity line-clamp-2 cursor-pointer"
+        >
+          {product.name}
+        </button>
 
         <div className="mt-2.5 flex items-baseline justify-between gap-2">
-          <span className="text-xs font-medium tracking-[0.04em] text-[#111111]">
+          <span className="text-sm font-medium tracking-[0.02em] text-[#111111]">
             {formatINR(product.price)}
           </span>
           {product.stockLeft === 1 && (
-            <span className="font-serif-display italic text-xs text-[#767676]">One of One</span>
+            <span className="font-serif-display italic text-xs text-[#6E6B66]">One of One</span>
           )}
         </div>
       </div>

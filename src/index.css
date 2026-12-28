@@ -86,14 +86,49 @@
   transform: scale(0.97);
 }
 
+/* Magnetic Luxury Sweeping Button Hover (Shop Now CTA) */
+.shop-now-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #2f2d2a;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 420ms var(--ease-expo-out);
+  z-index: 0;
+}
+
+.shop-now-cta:hover::before {
+  transform: scaleX(1);
+}
+
+.shop-now-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #141413;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 420ms var(--ease-expo-out);
+  z-index: 0;
+}
+
+.shop-now-hero:hover {
+  color: #f8f7f4;
+}
+
+.shop-now-hero:hover::before {
+  transform: scaleX(1);
+}
+
 .nap-link {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   padding-bottom: 4px;
   border-bottom: 1px solid currentColor;

@@ -6,6 +6,7 @@ import { SafeImage } from './SafeImage';
 interface SearchOverlayProps {
   open: boolean;
   initialTab: 'search' | 'wishlist';
+  initialQuery?: string;
   wishlistIds: string[];
   onClose: () => void;
   onSelectProduct: (product: Product) => void;
@@ -26,6 +27,7 @@ const SUGGESTED_QUERIES = [
 export function SearchOverlay({
   open,
   initialTab,
+  initialQuery = '',
   wishlistIds,
   onClose,
   onSelectProduct,
@@ -33,12 +35,15 @@ export function SearchOverlay({
   onToggleWishlist,
 }: SearchOverlayProps) {
   const [tab, setTab] = useState<'search' | 'wishlist'>(initialTab);
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initialQuery);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     setTab(initialTab);
-  }, [initialTab, open]);
+    if (open && initialQuery !== undefined) {
+      setQuery(initialQuery);
+    }
+  }, [initialTab, initialQuery, open]);
 
   useEffect(() => {
     if (!open) return;

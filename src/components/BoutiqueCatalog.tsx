@@ -383,7 +383,7 @@ export function BoutiqueCatalog({
         <div className="pb-6 border-b border-[#E6E3DD] flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="max-w-xl">
             <h2 className="font-editorial text-3xl sm:text-4xl lg:text-[2.75rem] text-[#141413] leading-tight">
-              {activeCollectionMeta ? activeCollectionMeta.title : 'Complete Archive'}
+              {activeCollectionMeta ? activeCollectionMeta.title : 'All Pieces'}
             </h2>
           </div>
 
@@ -391,14 +391,14 @@ export function BoutiqueCatalog({
             <button
               type="button"
               onClick={() => setMobileDrawer(true)}
-              className="tactile-btn lg:hidden inline-flex items-center gap-2 px-4 py-2.5 border border-[#111111] text-[11px] font-semibold uppercase tracking-[0.14em] cursor-pointer"
+              className="tactile-btn lg:hidden inline-flex items-center gap-2 px-4 py-2.5 border border-[#111111] text-xs font-semibold uppercase tracking-[0.14em] cursor-pointer"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
               Filters {activeFilterCount > 0 ? `(${activeFilterCount})` : ''}
             </button>
 
             <span className="text-xs text-[#666666]">
-              {filteredProducts.length} {filteredProducts.length === 1 ? 'Work' : 'Works'}
+              {filteredProducts.length} {filteredProducts.length === 1 ? 'Piece' : 'Pieces'}
             </span>
 
             <div className="hidden xl:flex items-center border border-[#E0E0E0]">

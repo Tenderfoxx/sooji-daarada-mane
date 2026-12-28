@@ -2,19 +2,20 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { Check } from 'lucide-react';
-import { CollectionSlug, PRODUCTS, Product } from './data/catalog';
+import { ArrowLeft, Check } from 'lucide-react';
+import { COLLECTIONS, CollectionSlug, PRODUCTS, Product } from './data/catalog';
 import { PolicyDoc } from './data/editorial';
-import { Navbar } from './components/Navbar';
+import { ActivePage, Navbar } from './components/Navbar';
 import { HeroCinema } from './components/HeroCinema';
 import { MaisonManifesto } from './components/MaisonManifesto';
-import { WhatsNewRail } from './components/WhatsNewRail';
-import { CollectionsShowcase } from './components/CollectionsShowcase';
-import { BoutiqueCatalog, PriceBand } from './components/BoutiqueCatalog';
+import { ShopNowShowcase } from './components/ShopNowShowcase';
+import { KasutiShowcase } from './components/KasutiShowcase';
 import { StitchAnatomy } from './components/StitchAnatomy';
 import { ArtisanStory } from './components/ArtisanStory';
 import { PatronVoices } from './components/PatronVoices';
 import { JournalSection } from './components/JournalSection';
+import { WhatsNewRail } from './components/WhatsNewRail';
+import { BoutiqueCatalog, PriceBand } from './components/BoutiqueCatalog';
 import { Footer } from './components/Footer';
 import { ProductModal } from './components/ProductModal';
 import { BagDrawer, BagItem } from './components/BagDrawer';
@@ -26,6 +27,26 @@ gsap.registerPlugin(ScrollTrigger);
 
 const STORAGE_BAG_KEY = 'sdm_atelier_bag_v1';
 const STORAGE_WISHLIST_KEY = 'sdm_atelier_wishlist_v1';
+const VALID_SLUGS: CollectionSlug[] = [
+  'all',
+  'lambani-sarees',
+  'kasuti-sarees',
+  'ilkal-heritage',
+  'blouses-suits',
+  'jewelry-potlis',
+];
+
+function parseHashRoute(): { page: ActivePage; collection: CollectionSlug } {
+  const hash = window.location.hash.replace(/^#\/?/, '');
+  if (hash === 'shop' || hash.startsWith('shop/')) {
+    const maybeSlug = hash.split('/')[1] as CollectionSlug | undefined;
+    if (maybeSlug && VALID_SLUGS.includes(maybeSlug)) {
+      return { page: 'shop', collection: maybeSlug };
+    }
+    return { page: 'shop', collection: 'all' };
+  }
+  return { page: 'home', collection: 'all' };
+}
 
 function loadSavedBag(): BagItem[] {
   try {
@@ -56,8 +77,10 @@ function loadSavedWishlist(): string[] {
 
 export function App() {
   const lenisRef = useRef<Lenis | null>(null);
+  const initialRoute = parseHashRoute();
 
-  const [activeCollection, setActiveCollection] = useState<CollectionSlug>('all');
+  const [activePage, setActivePage] = useState<ActivePage>(initialRoute.page);
+  const [activeCollection, setActiveCollection] = useState<CollectionSlug>(initialRoute.collection);
   const [priceBand, setPriceBand] = useState<PriceBand>('all');
   const [bagItems, setBagItems] = useState<BagItem[]>(loadSavedBag);
   const [wishlistIds, setWishlistIds] = useState<string[]>(loadSavedWishlist);
@@ -66,6 +89,7 @@ export function App() {
   const [bagOpen, setBagOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchTab, setSearchTab] = useState<'search' | 'wishlist'>('search');
+  const [searchQuery, setSearchQuery] = useState('');
   const [tradeOpen, setTradeOpen] = useState(false);
   const [policyModalId, setPolicyModalId] = useState<PolicyDoc['id'] | 'track' | null>(null);
   const [journalModalOpen, setJournalModalOpen] = useState(false);
@@ -78,6 +102,18 @@ export function App() {
     setToastMessage(message);
     if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
     toastTimerRef.current = window.setTimeout(() => setToastMessage(null), 2600);
+  }, []);
+
+  // Sync browser back/forward hash navigation
+  useEffect(() => {
+    const onHashChange = () => {
+      const next = parseHashRoute();
+      setActivePage(next.page);
+      setActiveCollection(next.collection);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
   useEffect(() => {
@@ -160,19 +196,62 @@ export function App() {
     const el = document.querySelector<HTMLElement>(selector);
     if (!el) return;
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(el, { offset: -116, duration: 1.15 });
+      lenisRef.current.scrollTo(el, { offset: -110, duration: 1.1 });
     } else {
       el.scrollIntoView({ behavior: 'smooth' });
     }
   }, []);
 
-  const handleSelectCollection = useCallback(
-    (slug: CollectionSlug) => {
+  const scrollTopImmediate = useCallback(() => {
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, []);
+
+  const handleChangeShopCollection = useCallback((slug: CollectionSlug) => {
+    setActiveCollection(slug);
+    const nextHash = slug === 'all' ? '#/shop' : `#/shop/${slug}`;
+    if (window.location.hash !== nextHash) {
+      window.history.replaceState(null, '', nextHash);
+    }
+  }, []);
+
+  const handleEnterShop = useCallback(
+    (slug: CollectionSlug = 'all') => {
       setActiveCollection(slug);
       setPriceBand('all');
-      scrollToTarget('#boutique');
+      setActivePage('shop');
+      const nextHash = slug === 'all' ? '#/shop' : `#/shop/${slug}`;
+      if (window.location.hash !== nextHash) {
+        window.history.pushState(null, '', nextHash);
+      }
+      scrollTopImmediate();
+      window.setTimeout(() => ScrollTrigger.refresh(), 120);
     },
-    [scrollToTarget]
+    [scrollTopImmediate]
+  );
+
+  const handleGoHome = useCallback(
+    (sectionSelector?: string) => {
+      const wasShop = activePage === 'shop';
+      setActivePage('home');
+      if (window.location.hash.startsWith('#/shop')) {
+        window.history.pushState(null, '', '#/');
+      }
+      window.setTimeout(() => ScrollTrigger.refresh(), 120);
+      if (!sectionSelector || sectionSelector === '#hero') {
+        scrollTopImmediate();
+        return;
+      }
+      if (wasShop) {
+        window.setTimeout(() => scrollToTarget(sectionSelector), 90);
+      } else {
+        scrollToTarget(sectionSelector);
+      }
+    },
+    [activePage, scrollToTarget, scrollTopImmediate]
   );
 
   const handleAddToBag = useCallback(
@@ -221,11 +300,13 @@ export function App() {
   return (
     <div className="min-h-screen bg-[#F8F7F4] text-[#141413]">
       <Navbar
+        activePage={activePage}
         bagCount={bagCount}
         wishlistCount={wishlistIds.length}
-        onNavigate={scrollToTarget}
-        onSelectCollection={handleSelectCollection}
-        onOpenSearch={() => {
+        onGoHome={handleGoHome}
+        onEnterShop={handleEnterShop}
+        onOpenSearch={(q = '') => {
+          setSearchQuery(q);
           setSearchTab('search');
           setSearchOpen(true);
         }}
@@ -235,59 +316,112 @@ export function App() {
         }}
         onOpenBag={() => setBagOpen(true)}
         onOpenTrade={() => setTradeOpen(true)}
-        onOpenTrack={() => setPolicyModalId('track')}
       />
 
-      <main>
-        {/* Clean Full-Bleed Real Studio Hero Diptych (Zero Corner Boxes) */}
-        <HeroCinema
-          onSelectCollection={handleSelectCollection}
-          onScrollToStory={() => scrollToTarget('#the-edit')}
-        />
+      {activePage === 'home' ? (
+        /* === SPACE 1: PURE EDITORIAL MAISON HOME (MONOLOGUE + MAGNETIC SHOP NOW PORTALS) === */
+        <main className="animate-backdrop-fade">
+          <HeroCinema
+            onEnterShop={handleEnterShop}
+            onScrollToStory={() => scrollToTarget('#manifesto')}
+          />
 
-        {/* Quiet Opening Editorial Monologue */}
-        <MaisonManifesto onExploreChapters={() => scrollToTarget('#whats-new')} />
+          <MaisonManifesto onExploreChapters={() => scrollToTarget('#shop-portal')} />
 
-        {/* Classic Net-a-Porter 3/9 Split "What's New" Rail (Unobstructed Cards) */}
-        <WhatsNewRail
-          wishlistIds={wishlistIds}
-          onQuickView={setQuickViewProduct}
-          onAddToBag={handleAddToBag}
-          onToggleWishlist={handleToggleWishlist}
-          onShopAll={() => handleSelectCollection('all')}
-        />
+          <ShopNowShowcase onEnterShop={handleEnterShop} />
 
-        {/* Net-a-Porter 2-Up Feature Spread + 3-Up Houses of Sandur */}
-        <CollectionsShowcase onSelectCollection={handleSelectCollection} />
+          <KasutiShowcase onEnterShop={handleEnterShop} onQuickView={setQuickViewProduct} />
 
-        {/* Classic Net-a-Porter Left-Sidebar Faceted Archive Boutique (Clean Unobstructed Cards) */}
-        <BoutiqueCatalog
-          activeCollection={activeCollection}
-          onChangeCollection={setActiveCollection}
-          priceBand={priceBand}
-          onChangePriceBand={setPriceBand}
-          wishlistIds={wishlistIds}
-          onToggleWishlist={handleToggleWishlist}
-          onQuickView={setQuickViewProduct}
-          onAddToBag={handleAddToBag}
-          onFilterDrawerChange={setFilterDrawerOpen}
-        />
+          <StitchAnatomy />
 
-        {/* Clean Interactive Textile Macro Study (Zero Corner Boxes) */}
-        <StitchAnatomy />
+          <ArtisanStory onOpenTrade={() => setTradeOpen(true)} />
 
-        {/* The Hands Behind Every Thread */}
-        <ArtisanStory onOpenTrade={() => setTradeOpen(true)} />
+          <PatronVoices onQuickView={setQuickViewProduct} />
 
-        {/* Upgraded Visual Collector Notes Showcase */}
-        <PatronVoices onQuickView={setQuickViewProduct} />
+          <JournalSection onModalStateChange={setJournalModalOpen} />
+        </main>
+      ) : (
+        /* === SPACE 2: DEDICATED LUXURY SHOPPING SPACE (#/shop) === */
+        <main className="animate-backdrop-fade">
+          {/* Clean Shop Header Banner */}
+          <div className="bg-[#F1EFE9] border-b border-[#E6E3DD]">
+            <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => handleGoHome('#hero')}
+                  className="tactile-btn inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#141413] hover:opacity-65 cursor-pointer"
+                >
+                  <ArrowLeft className="w-4 h-4" strokeWidth={1.6} />
+                  <span>Back to Home</span>
+                </button>
+                <span className="text-[#C8C4BC]" aria-hidden="true">
+                  /
+                </span>
+                <span className="text-xs uppercase tracking-[0.14em] text-[#6E6B66]">
+                  The Shop
+                </span>
+              </div>
 
-        {/* The Sandur Journal */}
-        <JournalSection onModalStateChange={setJournalModalOpen} />
-      </main>
+              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
+                <button
+                  type="button"
+                  onClick={() => handleChangeShopCollection('all')}
+                  className={`tactile-btn px-4 py-2 text-xs font-medium uppercase tracking-[0.12em] border whitespace-nowrap cursor-pointer ${
+                    activeCollection === 'all'
+                      ? 'bg-[#141413] text-[#F8F7F4] border-[#141413]'
+                      : 'bg-[#FCFBFA] text-[#54524E] border-[#DFDCD5] hover:border-[#141413]'
+                  }`}
+                >
+                  All ({PRODUCTS.length})
+                </button>
+                {COLLECTIONS.map((col) => {
+                  const active = activeCollection === col.slug;
+                  return (
+                    <button
+                      key={col.slug}
+                      type="button"
+                      onClick={() => handleChangeShopCollection(col.slug)}
+                      className={`tactile-btn px-4 py-2 text-xs font-medium uppercase tracking-[0.12em] border whitespace-nowrap cursor-pointer ${
+                        active
+                          ? 'bg-[#141413] text-[#F8F7F4] border-[#141413]'
+                          : 'bg-[#FCFBFA] text-[#54524E] border-[#DFDCD5] hover:border-[#141413]'
+                      }`}
+                    >
+                      {col.title}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {activeCollection === 'all' && (
+            <WhatsNewRail
+              wishlistIds={wishlistIds}
+              onQuickView={setQuickViewProduct}
+              onAddToBag={handleAddToBag}
+              onToggleWishlist={handleToggleWishlist}
+              onShopAll={() => scrollToTarget('#boutique')}
+            />
+          )}
+
+          <BoutiqueCatalog
+            activeCollection={activeCollection}
+            onChangeCollection={handleChangeShopCollection}
+            priceBand={priceBand}
+            onChangePriceBand={setPriceBand}
+            wishlistIds={wishlistIds}
+            onToggleWishlist={handleToggleWishlist}
+            onQuickView={setQuickViewProduct}
+            onAddToBag={handleAddToBag}
+            onFilterDrawerChange={setFilterDrawerOpen}
+          />
+        </main>
+      )}
 
       <Footer
-        onSelectCollection={handleSelectCollection}
+        onSelectCollection={handleEnterShop}
         onOpenPolicy={setPolicyModalId}
         onOpenTrade={() => setTradeOpen(true)}
       />
@@ -314,6 +448,7 @@ export function App() {
       <SearchOverlay
         open={searchOpen}
         initialTab={searchTab}
+        initialQuery={searchQuery}
         wishlistIds={wishlistIds}
         onClose={() => setSearchOpen(false)}
         onSelectProduct={setQuickViewProduct}
@@ -335,7 +470,7 @@ export function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 left-5 z-50 max-w-sm bg-[#111111] text-white px-4 py-3 border border-white/15 shadow-xl flex items-center gap-2.5 text-xs animate-modal-reveal"
+          className="fixed bottom-5 left-5 z-50 max-w-sm bg-[#141413] text-[#F8F7F4] px-4 py-3 border border-white/15 shadow-xl flex items-center gap-2.5 text-xs animate-modal-reveal"
         >
           <Check className="w-3.5 h-3.5 shrink-0" strokeWidth={2.2} />
           <span className="truncate">{toastMessage}</span>

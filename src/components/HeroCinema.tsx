@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { CollectionSlug } from '../data/catalog';
 import { SafeImage } from './SafeImage';
 
 interface HeroCinemaProps {
-  onSelectCollection: (slug: CollectionSlug) => void;
+  onEnterShop: (slug?: CollectionSlug) => void;
   onScrollToStory: () => void;
 }
 
@@ -20,65 +20,57 @@ interface CampaignSpread {
   rightImage: string;
   rightPosition: string;
   rightAlt: string;
-  ctaLabel: string;
   targetCollection: CollectionSlug;
 }
 
-// 6 Exclusive Real Studio Campaign Portraits — Zero AI, Zero Repeats in Editorial Sections
 const CAMPAIGN_SPREADS: CampaignSpread[] = [
   {
     id: 'spread-lambani',
     indexLabel: '01',
-    tabLabel: 'Sandur Lambani',
+    tabLabel: 'Lambani',
     title: 'THE SANDUR EDIT',
-    subtitle:
-      'Handwoven Ilkal cottons and silk-border drapes hand-stitched by Banjara women artisans in Karnataka.',
+    subtitle: 'Hand-stitched Lambani sarees crafted by women artisans in Sandur, Karnataka.',
     leftImage: 'https://soojidaara.in/cdn/shop/files/DSC00092.jpg?v=1772876157',
     leftPosition: 'center 20%',
     leftAlt: 'Sandur Lambani hand-embroidered saree drape',
     rightImage: 'https://soojidaara.in/cdn/shop/files/DSC00277.jpg?v=1772876123',
     rightPosition: 'center 18%',
     rightAlt: 'Vermilion and ochre Lambani saree studio portrait',
-    ctaLabel: 'Explore The Collection',
     targetCollection: 'lambani-sarees',
   },
   {
     id: 'spread-kasuti',
     indexLabel: '02',
     tabLabel: 'Kasuti Silks',
-    title: 'KASUTI ON SILK',
-    subtitle:
-      'Pure Kanjivaram mulberry silks embroidered entirely without knots, identical on both faces.',
+    title: 'KASUTI SILKS',
+    subtitle: 'Pure Kanjivaram and Molkalmuru silks finished with knot-free hand embroidery.',
     leftImage:
       'https://soojidaara.in/cdn/shop/files/EmbroideredSareeStudioPortrait.png?v=1796880429',
     leftPosition: 'center 14%',
-    leftAlt: 'Off-White Kanjivaram Silk Kasuti Saree',
+    leftAlt: 'Ivory Kanjivaram Silk Kasuti Saree',
     rightImage:
       'https://soojidaara.in/cdn/shop/files/Elegant_Magenta_Saree_Portrait.png?v=1796725655',
     rightPosition: 'center 14%',
     rightAlt: 'Rani Magenta Kanjivaram Silk Kasuti Studio Portrait',
-    ctaLabel: 'Discover Kasuti Silks',
     targetCollection: 'kasuti-sarees',
   },
   {
     id: 'spread-ilkal',
     indexLabel: '03',
-    tabLabel: 'Ilkal & Molkalmuru',
-    title: 'LOOM & NEEDLE',
-    subtitle:
-      'North Karnataka pit-loom weaves brought into quiet dialogue with freehand Sandur stitchcraft.',
+    tabLabel: 'Ilkal Weaves',
+    title: 'HANDLOOM HERITAGE',
+    subtitle: 'Authentic North Karnataka handlooms crafted slowly by hand, one piece at a time.',
     leftImage: 'https://soojidaara.in/cdn/shop/files/MustardSareeStudioPortrait.png?v=1796718719',
     leftPosition: 'center 14%',
     leftAlt: 'Mustard Gold Molkalmuru Silk Kasuti Studio Portrait',
     rightImage: 'https://soojidaara.in/cdn/shop/files/DSC00287.jpg?v=1772876047',
     rightPosition: 'center 18%',
     rightAlt: 'Ilkal Cotton Lambani Saree Studio Portrait',
-    ctaLabel: 'Explore Ilkal Heritage',
     targetCollection: 'ilkal-heritage',
   },
 ];
 
-export function HeroCinema({ onSelectCollection, onScrollToStory }: HeroCinemaProps) {
+export function HeroCinema({ onEnterShop, onScrollToStory }: HeroCinemaProps) {
   const [activeIdx, setActiveIdx] = useState(0);
   const spread = CAMPAIGN_SPREADS[activeIdx];
 
@@ -95,7 +87,7 @@ export function HeroCinema({ onSelectCollection, onScrollToStory }: HeroCinemaPr
 
   return (
     <section id="hero" className="bg-[#F8F7F4]">
-      <div className="relative w-full h-[74vh] min-h-[520px] max-h-[740px] bg-[#1C1A18] overflow-hidden">
+      <div className="relative w-full h-[78vh] min-h-[540px] max-h-[780px] bg-[#1C1A18] overflow-hidden">
         {CAMPAIGN_SPREADS.map((item, idx) => {
           const isActive = idx === activeIdx;
           return (
@@ -131,10 +123,10 @@ export function HeroCinema({ onSelectCollection, onScrollToStory }: HeroCinemaPr
         })}
 
         <div
-          className="absolute inset-x-0 bottom-0 h-[56%] z-20 pointer-events-none"
+          className="absolute inset-x-0 bottom-0 h-[58%] z-20 pointer-events-none"
           style={{
             background:
-              'linear-gradient(to top, rgba(12,11,10,0.84) 0%, rgba(12,11,10,0.36) 52%, transparent 100%)',
+              'linear-gradient(to top, rgba(12,11,10,0.86) 0%, rgba(12,11,10,0.38) 54%, transparent 100%)',
           }}
         />
 
@@ -158,32 +150,38 @@ export function HeroCinema({ onSelectCollection, onScrollToStory }: HeroCinemaPr
 
         <div className="absolute inset-x-0 bottom-0 z-30 pb-9 sm:pb-12 px-6 text-center text-white">
           <div className="max-w-3xl mx-auto">
-            <h1 className="font-editorial text-4xl sm:text-6xl lg:text-[4.85rem] leading-[0.98] tracking-[0.07em] font-normal text-white">
+            <h1 className="font-editorial text-4xl sm:text-6xl lg:text-[4.9rem] leading-[0.98] tracking-[0.07em] font-normal text-white">
               {spread.title}
             </h1>
-            <p className="mt-4 max-w-xl mx-auto text-xs sm:text-[14px] text-white/88 leading-[1.7] font-light">
+            <p className="mt-3.5 max-w-xl mx-auto text-xs sm:text-[14px] text-white/88 leading-[1.7] font-light">
               {spread.subtitle}
             </p>
 
+            {/* Ultra-Attractive Magnetic SHOP NOW Focal Action */}
             <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
               <button
                 type="button"
-                onClick={() => onSelectCollection(spread.targetCollection)}
-                className="tactile-btn px-8 py-3.5 bg-[#F8F7F4] text-[#141413] text-[11px] font-semibold uppercase tracking-[0.2em] hover:bg-[#141413] hover:text-[#F8F7F4] cursor-pointer"
+                onClick={() => onEnterShop('all')}
+                className="shop-now-hero tactile-btn group relative overflow-hidden inline-flex items-center gap-3.5 px-11 py-[17px] bg-[#F8F7F4] border border-[#F8F7F4] text-[#141413] text-xs font-semibold uppercase tracking-[0.24em] shadow-[0_20px_50px_-14px_rgba(0,0,0,0.65)] cursor-pointer"
               >
-                {spread.ctaLabel}
+                <span className="relative z-10">Shop Now</span>
+                <ArrowRight
+                  className="relative z-10 w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5"
+                  strokeWidth={1.75}
+                />
               </button>
+
               <button
                 type="button"
                 onClick={onScrollToStory}
-                className="tactile-btn px-7 py-3.5 border border-white/75 text-white text-[11px] font-medium uppercase tracking-[0.2em] hover:bg-[#F8F7F4] hover:text-[#141413] cursor-pointer"
+                className="tactile-btn px-7 py-4 border border-white/75 text-white text-xs font-medium uppercase tracking-[0.18em] hover:bg-[#F8F7F4] hover:text-[#141413] cursor-pointer"
               >
-                The Sandur Story
+                Our Story
               </button>
             </div>
           </div>
 
-          <div className="mt-8 flex items-center justify-center gap-7 sm:gap-12">
+          <div className="mt-8 flex items-center justify-center gap-8 sm:gap-12">
             {CAMPAIGN_SPREADS.map((item, idx) => {
               const active = idx === activeIdx;
               return (
@@ -191,14 +189,13 @@ export function HeroCinema({ onSelectCollection, onScrollToStory }: HeroCinemaPr
                   key={item.id}
                   type="button"
                   onClick={() => setActiveIdx(idx)}
-                  className={`pb-1.5 text-[10px] uppercase tracking-[0.2em] border-b transition-all cursor-pointer ${
+                  className={`pb-1.5 text-xs uppercase tracking-[0.16em] border-b transition-all cursor-pointer ${
                     active
                       ? 'border-white text-white font-semibold'
-                      : 'border-transparent text-white/55 hover:text-white'
+                      : 'border-transparent text-white/65 hover:text-white'
                   }`}
                 >
-                  <span className="mr-1.5">{item.indexLabel}</span>
-                  <span className="hidden sm:inline">{item.tabLabel}</span>
+                  {item.tabLabel}
                 </button>
               );
             })}

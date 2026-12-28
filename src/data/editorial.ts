@@ -150,7 +150,7 @@ export const TESTIMONIALS: Testimonial[] = [
     location: 'Hyderabad, India',
     quote:
       'The cotton quality and hand-embroidery finish exceeded every expectation. Delivered right on schedule, and Nirmala answered every single question with genuine grace.',
-    pieceAcquired: 'Teal Cotton Lambani Saree',
+    pieceAcquired: 'Peacock Teal Cotton Kasuti Saree',
   },
 ];
 
@@ -162,9 +162,9 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     category: 'Craft Monograph',
     readTime: '4 min read',
     date: 'No. 01',
-    title: 'A Thread Through Sandur: Inside Karnataka’s GI-Tagged Lambani Embroidery',
+    title: 'Inside Sandur’s Handmade Lambani Embroidery',
     excerpt:
-      'How nomadic Banjara women turned memory, tiny mirrors, and fourteen ancient stitches into one of India’s most unmistakable textile languages.',
+      'How Banjara women turn tiny mirrors and fourteen traditional stitches into unmistakable handmade sarees.',
     image: 'https://images.pexels.com/photos/37415386/pexels-photo-37415386/free-photo-of-artisan-textiles-hanging-in-indian-market.jpeg?auto=compress&w=1600',
     fallbackImage: 'https://soojidaara.in/cdn/shop/files/IMG_4226.jpg?v=1796817655',
     sections: [
@@ -187,9 +187,9 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     category: 'Weave & Loom',
     readTime: '3 min read',
     date: 'No. 02',
-    title: 'When Ilkal Meets Lambani: The Confluence of Pit-Loom & Tribal Needle',
+    title: 'Where Ilkal Looms Meet Lambani Embroidery',
     excerpt:
-      'Tracing the journey of a single Sooji Daarada Mane saree across two iconic North Karnataka craft clusters, from wooden shuttle to final mirror stitch.',
+      'Follow a single saree across two Karnataka craft towns, from the wooden handloom to the final hand-stitched mirror.',
     image: 'https://images.pexels.com/photos/41249831/pexels-photo-41249831/free-photo-of-traditional-handloom-weaving-in-rustic-workshop.jpeg?auto=compress&w=1600',
     fallbackImage: 'https://soojidaara.in/cdn/shop/files/WhatsAppImage2026-12-04at11.12.35_3.jpg?v=1796468502',
     sections: [
@@ -212,9 +212,9 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     category: 'Patron Care Guide',
     readTime: '3 min read',
     date: 'No. 03',
-    title: 'Caring for Heirloom Handlooms: Muslin, Shade & Generational Longevity',
+    title: 'How to Care for Handmade Silk & Cotton Sarees',
     excerpt:
-      'Simple studio rituals from Sandur to keep your Kasuti Kanjivarams, Ilkal cottons, and shisha mirrorwork luminous across decades.',
+      'Easy care habits from Sandur to keep your Kasuti silks, Ilkal cottons, and mirrorwork bright for years.',
     image: 'https://images.pexels.com/photos/38890438/pexels-photo-38890438/free-photo-of-elegant-blue-banarasi-silk-saree-with-intricate-design.jpeg?auto=compress&w=1600',
     fallbackImage: 'https://soojidaara.in/cdn/shop/files/WhatsAppImage2026-12-04at11.11.36_1.jpg?v=1796710299',
     sections: [
