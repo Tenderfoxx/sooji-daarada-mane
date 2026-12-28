@@ -17,7 +17,7 @@ export function ArtisanStory({ onOpenTrade }: ArtisanStoryProps) {
       id="the-edit"
       className="py-12 sm:py-16 lg:py-20 bg-[#F8F7F4] text-[#141413] border-b border-[#E6E3DD]"
     >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-10">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-14 items-center">
           {/* Left Real Loom & Brocade Pair */}
           <div className="lg:col-span-6 grid grid-cols-12 gap-3 sm:gap-4 items-end">

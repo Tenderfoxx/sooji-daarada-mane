@@ -71,14 +71,13 @@ export function Navbar({
 
   return (
     <>
-      {/* Sticky Editorial Masthead — z-40 cleanly above isolated page sections, ZERO scroll reflow */}
+      {/* Sticky Editorial Masthead — Rigid 100% Width, Dead-Center Crest + Wordmark Down to 320px */}
       <header
-        className="sticky top-0 z-40"
+        className="sticky top-0 z-40 w-full max-w-full"
         onMouseLeave={() => setMegaMenu(null)}
       >
-        {/* Top Masthead Row: Exact 36px Left / 1fr Center / 36px Right on Mobile (Fits cleanly down to 360px) */}
-        <div className="relative z-20 glass-header border-b border-[#E6E3DD]">
-          <div className="max-w-[1440px] mx-auto px-3 sm:px-8 h-16 sm:h-[78px] grid grid-cols-[36px_1fr_36px] lg:grid-cols-3 items-center gap-1.5 sm:gap-4">
+        <div className="relative z-20 w-full glass-header border-b border-[#E6E3DD]">
+          <div className="max-w-[1440px] mx-auto px-3.5 sm:px-8 h-16 sm:h-[78px] grid grid-cols-[36px_1fr_36px] lg:grid-cols-3 items-center gap-1.5 sm:gap-4">
           {/* Left: Mobile Menu Button (36px) + Desktop Side Search Bar (auto-hides cleanly on scroll) */}
           <div className="flex items-center min-w-0">
             <button
@@ -144,14 +143,14 @@ export function Navbar({
               <img
                 src={BRAND_CONTACT.logoUrl}
                 alt="Sooji Daarada Mane crest"
-                className="h-8 sm:h-11 w-auto object-contain shrink-0"
+                className="h-7 min-[380px]:h-8 sm:h-11 w-auto object-contain shrink-0"
               />
               <span className="flex flex-col items-start sm:items-center min-w-0">
-                <span className="font-editorial text-[12.5px] min-[375px]:text-[13.5px] min-[405px]:text-[15px] sm:text-[1.45rem] md:text-[1.65rem] tracking-[0.08em] sm:tracking-[0.16em] uppercase text-[#141413] leading-none whitespace-nowrap">
+                <span className="font-editorial text-[clamp(11px,3.4vw,15px)] sm:text-[1.45rem] md:text-[1.65rem] tracking-[0.06em] sm:tracking-[0.16em] uppercase text-[#141413] leading-none whitespace-nowrap">
                   SOOJI DAARADA MANE
                 </span>
-                <span className="inline-flex items-center gap-1.5 sm:gap-2 mt-1 text-[10px] sm:text-[11px] tracking-[0.12em] sm:tracking-[0.18em] uppercase text-[#6E6B66] whitespace-nowrap">
-                  <span className="font-kannada tracking-normal text-[10.5px] sm:text-xs text-[#54524E]">
+                <span className="inline-flex items-center gap-1.5 sm:gap-2 mt-1 text-[10px] sm:text-[11px] tracking-[0.1em] sm:tracking-[0.18em] uppercase text-[#6E6B66] whitespace-nowrap">
+                  <span className="font-kannada tracking-normal text-[10px] min-[380px]:text-[11px] sm:text-xs text-[#54524E]">
                     {BRAND_CONTACT.kannadaName}
                   </span>
                   <span className="hidden sm:inline">·</span>
@@ -218,7 +217,7 @@ export function Navbar({
               : 'translate-y-0 opacity-100'
           }`}
         >
-          <div className="px-4 py-2">
+          <div className="px-5 py-2">
             <form
               onSubmit={handleSearchSubmit}
               className="flex items-center w-full h-10 bg-[#FCFBFA] border border-[#C8C4BC] focus-within:border-[#141413]"
@@ -230,7 +229,7 @@ export function Navbar({
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="Search sarees, Kasuti..."
                 aria-label="Search products"
-                className="flex-1 min-w-0 h-full px-2.5 bg-transparent text-sm text-[#141413] placeholder:text-[#787570] focus:outline-none"
+                className="flex-1 min-w-0 h-full px-2.5 bg-transparent text-[16px] sm:text-sm text-[#141413] placeholder:text-[#787570] placeholder:text-sm focus:outline-none"
               />
               <button
                 type="submit"

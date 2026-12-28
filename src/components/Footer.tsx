@@ -32,7 +32,7 @@ export function Footer({
     <footer className="bg-[#F1EFE9] text-[#141413] border-t border-[#E6E3DD]">
       {/* Newsletter Sign-Up Strip */}
       <div className="bg-[#FCFBFA] border-b border-[#E6E3DD]">
-        <div className="max-w-[1440px] mx-auto pl-4 pr-4 sm:pl-8 sm:pr-14 lg:pl-8 lg:pr-16 py-9 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="max-w-[1440px] mx-auto pl-5 pr-5 sm:pl-8 sm:pr-14 lg:pl-8 lg:pr-16 py-9 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-6">
             <h3 className="font-editorial text-2xl sm:text-3xl text-[#141413]">
               New Drops, First
@@ -63,7 +63,7 @@ export function Footer({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email address"
-                  className="flex-1 px-4 py-3.5 bg-white border border-[#CCCCCC] text-sm text-[#111111] focus:outline-none focus:border-[#111111]"
+                  className="flex-1 px-4 py-3.5 bg-white border border-[#CCCCCC] text-[16px] sm:text-sm text-[#111111] placeholder:text-sm focus:outline-none focus:border-[#111111]"
                 />
                 <button
                   type="submit"
@@ -78,7 +78,7 @@ export function Footer({
       </div>
 
       {/* Architectural 4-Column Luxury Retail Directory */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-11 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 text-sm">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 py-11 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 text-sm">
         {/* Brand Identity */}
         <div className="lg:col-span-4 space-y-4">
           <div className="flex items-center gap-3">
@@ -241,7 +241,7 @@ export function Footer({
         style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
       >
         <div
-          className={`max-w-[1440px] mx-auto pl-4 pr-4 sm:pl-8 sm:pr-44 lg:pl-8 lg:pr-48 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#54524E] ${
+          className={`max-w-[1440px] mx-auto pl-5 pr-5 sm:pl-8 sm:pr-44 lg:pl-8 lg:pr-48 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#54524E] ${
             hasBagBar ? 'pb-36 sm:pb-24 lg:pb-6' : 'pb-16 sm:pb-6'
           }`}
         >

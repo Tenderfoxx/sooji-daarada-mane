@@ -18,7 +18,7 @@ export function ProductCard({
   onToggleWishlist,
 }: ProductCardProps) {
   return (
-    <article className="group flex flex-col">
+    <article className="group flex flex-col min-w-0">
       {/* Unobstructed Gallery Frame */}
       <div className="relative bg-[#EFECE5] aspect-[3/4] overflow-hidden">
         <button

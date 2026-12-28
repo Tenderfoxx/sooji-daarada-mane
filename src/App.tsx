@@ -377,7 +377,7 @@ export function App() {
                 </span>
               </div>
 
-              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
+              <div className="flex items-center gap-2 overflow-x-auto touch-pan-x no-scrollbar">
                 <button
                   type="button"
                   onClick={() => handleChangeShopCollection('all')}

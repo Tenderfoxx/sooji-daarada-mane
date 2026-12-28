@@ -101,8 +101,8 @@ export function CookieBanner({
     <aside
       role="dialog"
       aria-label="Cookie preferences"
-      className={`fixed inset-x-3.5 sm:inset-x-auto sm:left-6 sm:w-[400px] z-50 bg-[#FCFBFA]/98 backdrop-blur-xl text-[#141413] border border-[#141413]/20 shadow-[0_28px_64px_-18px_rgba(20,20,19,0.34)] animate-modal-reveal ${
-        hasBagBar ? 'bottom-[88px] sm:bottom-6' : 'bottom-3.5 sm:bottom-6'
+      className={`fixed inset-x-4 sm:inset-x-auto sm:left-6 sm:w-[400px] z-50 bg-[#FCFBFA]/98 backdrop-blur-xl text-[#141413] border border-[#141413]/20 shadow-[0_28px_64px_-18px_rgba(20,20,19,0.34)] animate-modal-reveal ${
+        hasBagBar ? 'bottom-[88px] sm:bottom-6' : 'bottom-4 sm:bottom-6'
       }`}
     >
       <div className="p-5 sm:p-6">

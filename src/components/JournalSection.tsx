@@ -26,7 +26,7 @@ export function JournalSection({ onModalStateChange }: JournalSectionProps) {
   return (
     <>
       <section id="journal" className="py-12 sm:py-16 lg:py-20 bg-[#F8F7F4] border-b border-[#E6E3DD]">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-10">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
           <div className="pb-6 sm:pb-7 border-b border-[#E0DDD6]">
             <h2 className="font-editorial text-[1.9rem] sm:text-[2.75rem] text-[#141413] leading-tight">
               Journal

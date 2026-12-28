@@ -23,24 +23,29 @@
 }
 
 @layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    overscroll-behavior: none;
+  }
+
   html {
     font-family: var(--font-sans);
     background-color: #f1efe9;
     color: var(--ink);
     scroll-behavior: auto;
-    overflow-x: clip;
-    max-width: 100%;
-    overscroll-behavior-y: none;
+    -webkit-text-size-adjust: 100%;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    overflow-x: clip;
-    max-width: 100%;
     background-color: #f1efe9;
     color: var(--ink);
-    overscroll-behavior-y: none;
+    touch-action: pan-y;
   }
 
   ::selection {

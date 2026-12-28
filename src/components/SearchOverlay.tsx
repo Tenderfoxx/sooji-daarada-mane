@@ -134,7 +134,7 @@ export function SearchOverlay({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search Kanjivaram, Ilkal, Lambani, Potli, Indigo..."
-                className="w-full pl-10 pr-4 py-3 bg-white border border-[#CCCCCC] text-xs text-[#111111] focus:outline-none focus:border-[#111111]"
+                className="w-full pl-10 pr-4 py-3 bg-white border border-[#CCCCCC] text-[16px] sm:text-sm text-[#111111] placeholder:text-sm focus:outline-none focus:border-[#111111]"
               />
             </div>
 

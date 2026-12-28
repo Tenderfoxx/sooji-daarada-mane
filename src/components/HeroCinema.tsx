@@ -104,11 +104,11 @@ export function HeroCinema({ onEnterShop, onScrollToStory }: HeroCinemaProps) {
   };
 
   return (
-    <section id="hero" className="relative z-0 isolate bg-[#F8F7F4]">
+    <section id="hero" className="relative z-0 isolate w-full bg-[#F8F7F4]">
       <div
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className="relative w-full h-[74svh] min-h-[490px] max-h-[640px] md:h-[78vh] md:min-h-[540px] md:max-h-[780px] bg-[#1C1A18] overflow-hidden"
+        className="relative w-full h-[calc(100svh-121px)] min-h-[460px] max-h-[620px] md:h-[78vh] md:min-h-[540px] md:max-h-[780px] bg-[#1C1A18] overflow-hidden"
       >
         {CAMPAIGN_SPREADS.map((item, idx) => {
           const isActive = idx === activeIdx;
@@ -171,21 +171,21 @@ export function HeroCinema({ onEnterShop, onScrollToStory }: HeroCinemaProps) {
           <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
         </button>
 
-        <div className="absolute inset-x-0 bottom-0 z-30 pb-7 sm:pb-12 px-5 sm:px-6 text-center text-white">
+        <div className="absolute inset-x-0 bottom-0 z-30 pb-6 sm:pb-12 px-5 sm:px-6 text-center text-white">
           <div className="max-w-3xl mx-auto">
-            <h1 className="font-editorial text-[2.05rem] sm:text-5xl lg:text-[4.9rem] leading-[1.04] tracking-[0.06em] font-normal text-white">
+            <h1 className="font-editorial text-[clamp(1.75rem,8vw,2.35rem)] sm:text-5xl lg:text-[4.9rem] leading-[1.05] tracking-[0.05em] sm:tracking-[0.06em] font-normal text-white">
               {spread.title}
             </h1>
-            <p className="mt-3 max-w-md sm:max-w-xl mx-auto text-[13px] sm:text-[14px] text-white/88 leading-[1.65] font-light">
+            <p className="mt-2.5 sm:mt-3.5 max-w-md sm:max-w-xl mx-auto text-[13px] sm:text-[14px] text-white/88 leading-[1.6] sm:leading-[1.7] font-light">
               {spread.subtitle}
             </p>
 
             {/* Sculpted Magnetic SHOP NOW Focal Action */}
-            <div className="mt-6 sm:mt-7 flex items-center justify-center gap-3 sm:gap-4">
+            <div className="mt-5 sm:mt-7 flex flex-wrap items-center justify-center gap-2.5 sm:gap-4">
               <button
                 type="button"
                 onClick={() => onEnterShop('all')}
-                className="shop-now-hero tactile-btn group relative overflow-hidden inline-flex items-center justify-center gap-2.5 sm:gap-3.5 px-7 sm:px-11 py-3.5 sm:py-[17px] bg-[#F8F7F4] border border-[#F8F7F4] text-[#141413] text-xs font-semibold uppercase tracking-[0.2em] sm:tracking-[0.24em] shadow-[0_20px_50px_-14px_rgba(0,0,0,0.65)] cursor-pointer whitespace-nowrap"
+                className="shop-now-hero tactile-btn group relative overflow-hidden inline-flex items-center justify-center gap-2 sm:gap-3.5 px-6 sm:px-11 py-3.5 sm:py-[17px] bg-[#F8F7F4] border border-[#F8F7F4] text-[#141413] text-xs font-semibold uppercase tracking-[0.18em] sm:tracking-[0.24em] shadow-[0_20px_50px_-14px_rgba(0,0,0,0.65)] cursor-pointer whitespace-nowrap"
               >
                 <span className="relative z-10">Shop Now</span>
                 <ArrowRight
@@ -197,14 +197,14 @@ export function HeroCinema({ onEnterShop, onScrollToStory }: HeroCinemaProps) {
               <button
                 type="button"
                 onClick={onScrollToStory}
-                className="tactile-btn px-5 sm:px-7 py-3.5 sm:py-4 border border-white/75 text-white text-xs font-medium uppercase tracking-[0.16em] sm:tracking-[0.18em] hover:bg-[#F8F7F4] hover:text-[#141413] cursor-pointer whitespace-nowrap"
+                className="tactile-btn px-4 sm:px-7 py-3.5 sm:py-4 border border-white/75 text-white text-xs font-medium uppercase tracking-[0.14em] sm:tracking-[0.18em] hover:bg-[#F8F7F4] hover:text-[#141413] cursor-pointer whitespace-nowrap"
               >
                 Our Story
               </button>
             </div>
           </div>
 
-          <div className="mt-6 sm:mt-8 flex items-center justify-center gap-5 sm:gap-12">
+          <div className="mt-5 sm:mt-8 flex items-center justify-center gap-4 sm:gap-12">
             {CAMPAIGN_SPREADS.map((item, idx) => {
               const active = idx === activeIdx;
               return (
@@ -212,7 +212,7 @@ export function HeroCinema({ onEnterShop, onScrollToStory }: HeroCinemaProps) {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveIdx(idx)}
-                  className={`pb-1.5 text-[11px] sm:text-xs uppercase tracking-[0.13em] sm:tracking-[0.16em] border-b transition-all whitespace-nowrap cursor-pointer ${
+                  className={`pb-1.5 text-[11px] sm:text-xs uppercase tracking-[0.1em] sm:tracking-[0.16em] border-b transition-all whitespace-nowrap cursor-pointer ${
                     active
                       ? 'border-white text-white font-semibold'
                       : 'border-transparent text-white/65 hover:text-white'

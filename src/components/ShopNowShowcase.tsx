@@ -79,7 +79,7 @@ export function ShopNowShowcase({ onEnterShop }: ShopNowShowcaseProps) {
       id="shop-portal"
       className="py-12 sm:py-16 lg:py-20 bg-[#FCFBFA] text-[#141413] border-b border-[#E6E3DD]"
     >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-10">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
         {/* Clean Minimal Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-6 sm:pb-7 border-b border-[#E6E3DD]">
           <h2 className="font-editorial text-[1.9rem] sm:text-[2.75rem] text-[#141413] leading-tight">

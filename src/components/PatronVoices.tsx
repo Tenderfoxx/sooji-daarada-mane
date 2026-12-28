@@ -90,15 +90,15 @@ export function PatronVoices({ onQuickView }: PatronVoicesProps) {
       onMouseLeave={() => setPaused(false)}
       className="py-12 sm:py-16 lg:py-20 bg-[#F1EFE9] text-[#141413] border-b border-[#E6E3DD]"
     >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-10">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
         {/* Clean Non-Colliding Header Bar */}
-        <div className="flex items-center justify-between gap-3 pb-6 sm:pb-7 border-b border-[#DFDCD5]">
-          <h2 className="font-editorial text-[1.75rem] sm:text-[2.75rem] text-[#141413] leading-tight whitespace-nowrap">
+        <div className="flex items-center justify-between gap-2 sm:gap-3 pb-6 sm:pb-7 border-b border-[#DFDCD5]">
+          <h2 className="font-editorial text-[1.5rem] min-[375px]:text-[1.7rem] sm:text-[2.75rem] text-[#141413] leading-tight whitespace-nowrap">
             Client Reviews
           </h2>
 
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            <span className="font-editorial text-sm sm:text-base text-[#54524E] tabular-nums whitespace-nowrap mr-1">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+            <span className="font-editorial text-xs min-[375px]:text-sm sm:text-base text-[#54524E] tabular-nums whitespace-nowrap mr-0.5 sm:mr-1">
               {String(activeIndex + 1).padStart(2, '0')} /{' '}
               {String(TESTIMONIALS.length).padStart(2, '0')}
             </span>
@@ -106,17 +106,17 @@ export function PatronVoices({ onQuickView }: PatronVoicesProps) {
               type="button"
               onClick={handlePrev}
               aria-label="Previous review"
-              className="tactile-btn w-9 h-9 sm:w-11 sm:h-11 bg-[#FCFBFA] border border-[#D4D0C8] flex items-center justify-center text-[#141413] hover:bg-[#141413] hover:text-[#F8F7F4] hover:border-[#141413] cursor-pointer"
+              className="tactile-btn w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 sm:w-11 sm:h-11 bg-[#FCFBFA] border border-[#D4D0C8] flex items-center justify-center text-[#141413] hover:bg-[#141413] hover:text-[#F8F7F4] hover:border-[#141413] cursor-pointer"
             >
-              <ArrowLeft className="w-4 h-4" strokeWidth={1.6} />
+              <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={1.6} />
             </button>
             <button
               type="button"
               onClick={handleNext}
               aria-label="Next review"
-              className="tactile-btn w-9 h-9 sm:w-11 sm:h-11 bg-[#FCFBFA] border border-[#D4D0C8] flex items-center justify-center text-[#141413] hover:bg-[#141413] hover:text-[#F8F7F4] hover:border-[#141413] cursor-pointer"
+              className="tactile-btn w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 sm:w-11 sm:h-11 bg-[#FCFBFA] border border-[#D4D0C8] flex items-center justify-center text-[#141413] hover:bg-[#141413] hover:text-[#F8F7F4] hover:border-[#141413] cursor-pointer"
             >
-              <ArrowRight className="w-4 h-4" strokeWidth={1.6} />
+              <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={1.6} />
             </button>
           </div>
         </div>

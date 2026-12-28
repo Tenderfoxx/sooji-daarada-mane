@@ -249,7 +249,7 @@ export function BagDrawer({
                   value={patronName}
                   onChange={(e) => setPatronName(e.target.value)}
                   placeholder="e.g. Ananya Deshpande"
-                  className="w-full px-3.5 py-3 border border-[#CCCCCC] text-xs focus:outline-none focus:border-[#111111]"
+                  className="w-full px-3.5 py-3 border border-[#CCCCCC] text-[16px] sm:text-xs focus:outline-none focus:border-[#111111]"
                 />
               </div>
 
@@ -263,7 +263,7 @@ export function BagDrawer({
                   value={patronPhone}
                   onChange={(e) => setPatronPhone(e.target.value)}
                   placeholder="+91 98XXX XXXXX"
-                  className="w-full px-3.5 py-3 border border-[#CCCCCC] text-xs focus:outline-none focus:border-[#111111]"
+                  className="w-full px-3.5 py-3 border border-[#CCCCCC] text-[16px] sm:text-xs focus:outline-none focus:border-[#111111]"
                 />
               </div>
 
@@ -277,7 +277,7 @@ export function BagDrawer({
                   value={patronCity}
                   onChange={(e) => setPatronCity(e.target.value)}
                   placeholder="Bengaluru, Karnataka 560001"
-                  className="w-full px-3.5 py-3 border border-[#CCCCCC] text-xs focus:outline-none focus:border-[#111111]"
+                  className="w-full px-3.5 py-3 border border-[#CCCCCC] text-[16px] sm:text-xs focus:outline-none focus:border-[#111111]"
                 />
               </div>
 
