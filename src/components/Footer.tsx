@@ -8,6 +8,7 @@ interface FooterProps {
   onSelectCollection: (slug: CollectionSlug) => void;
   onOpenPolicy: (id: PolicyDoc['id'] | 'track') => void;
   onOpenTrade: () => void;
+  onOpenCookies?: () => void;
 }
 
 export function Footer({
@@ -15,6 +16,7 @@ export function Footer({
   onSelectCollection,
   onOpenPolicy,
   onOpenTrade,
+  onOpenCookies,
 }: FooterProps) {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
@@ -185,6 +187,17 @@ export function Footer({
                 Privacy &amp; Terms
               </button>
             </li>
+            {onOpenCookies && (
+              <li>
+                <button
+                  type="button"
+                  onClick={onOpenCookies}
+                  className="hover:text-[#000000] hover:underline underline-offset-4 cursor-pointer"
+                >
+                  Cookie Preferences
+                </button>
+              </li>
+            )}
           </ul>
         </div>
 

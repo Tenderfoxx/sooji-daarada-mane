@@ -71,13 +71,14 @@ export function Navbar({
 
   return (
     <>
-      {/* Sticky Editorial Masthead — True Mathematical Center on Mobile + Scroll-Hide Search */}
+      {/* Sticky Editorial Masthead — z-40 cleanly above isolated page sections, ZERO scroll reflow */}
       <header
-        className="sticky top-0 z-30 glass-header border-b border-[#E6E3DD]"
+        className="sticky top-0 z-40"
         onMouseLeave={() => setMegaMenu(null)}
       >
         {/* Top Masthead Row: Exact 40px Left / 1fr Center / 40px Right on Mobile */}
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 sm:h-[78px] grid grid-cols-[40px_1fr_40px] lg:grid-cols-3 items-center gap-2 sm:gap-4">
+        <div className="relative z-20 glass-header border-b border-[#E6E3DD]">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 sm:h-[78px] grid grid-cols-[40px_1fr_40px] lg:grid-cols-3 items-center gap-2 sm:gap-4">
           {/* Left: Mobile Menu Button (40px) + Desktop Side Search Bar (auto-hides cleanly on scroll) */}
           <div className="flex items-center min-w-0">
             <button
@@ -199,17 +200,18 @@ export function Navbar({
               </span>
             </button>
           </div>
+          </div>
         </div>
 
-        {/* Mobile Full-Width Search Bar — Smoothly Collapses & Disappears When Scrolling Down */}
+        {/* Mobile Full-Width Search Bar — Out-of-Flow GPU Slide Behind Masthead (ZERO Scroll Reflow/Jitter!) */}
         <div
-          className={`lg:hidden overflow-hidden transition-all duration-300 ease-out ${
+          className={`lg:hidden absolute inset-x-0 top-full z-10 bg-[#F8F7F4]/98 backdrop-blur-md border-b border-[#E6E3DD] transition-[transform,opacity] duration-300 ease-out will-change-transform ${
             isScrolled
-              ? 'max-h-0 opacity-0 pointer-events-none'
-              : 'max-h-16 opacity-100 pb-3'
+              ? '-translate-y-full opacity-0 pointer-events-none'
+              : 'translate-y-0 opacity-100'
           }`}
         >
-          <div className="px-4">
+          <div className="px-4 py-2">
             <form
               onSubmit={handleSearchSubmit}
               className="flex items-center w-full h-10 bg-[#FCFBFA] border border-[#C8C4BC] focus-within:border-[#141413]"
@@ -236,7 +238,7 @@ export function Navbar({
         {/* Desktop Single-Row Navigation Strip */}
         <nav
           aria-label="Main Navigation"
-          className="hidden lg:block border-t border-[#EAE7E0] bg-[#F8F7F4]"
+          className="hidden lg:block relative z-20 border-b border-[#E6E3DD] bg-[#F8F7F4]"
         >
           <div className="max-w-[1440px] mx-auto px-8 h-11 flex items-center justify-center gap-10 xl:gap-12">
             <button
@@ -305,7 +307,7 @@ export function Navbar({
 
         {/* Collections Hover Mega-Menu */}
         {megaMenu === 'shop' && (
-          <div className="hidden lg:block absolute left-0 right-0 bg-[#FCFBFA] border-b border-[#E6E3DD] shadow-[0_24px_50px_-24px_rgba(0,0,0,0.16)] animate-backdrop-fade">
+          <div className="hidden lg:block absolute left-0 right-0 z-20 bg-[#FCFBFA] border-b border-[#E6E3DD] shadow-[0_24px_50px_-24px_rgba(0,0,0,0.16)] animate-backdrop-fade">
             <div className="max-w-[1440px] mx-auto px-8 py-8 grid grid-cols-12 gap-8">
               <div className="col-span-3 space-y-3 border-r border-[#EAE7E0] pr-6">
                 <ul className="space-y-3 text-sm text-[#141413]">
@@ -428,6 +430,9 @@ export function Navbar({
           </div>
         )}
       </header>
+
+      {/* Fixed-Height Mobile Search Flow Spacer — Prevents Any Layout Shift When Search Hides */}
+      <div aria-hidden="true" className="lg:hidden h-[57px] bg-[#F8F7F4]" />
 
       {/* Mobile Navigation Sidebar — Houses Bag & Saved Cleanly So Masthead Logo Stays Dead-Center */}
       {mobileOpen && (

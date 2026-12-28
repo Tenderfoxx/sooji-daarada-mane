@@ -88,7 +88,7 @@
   transform: scale(0.97);
 }
 
-/* Magnetic Luxury Sweeping Button Hover (Shop Now CTA) */
+/* Magnetic Luxury Sweeping Button Hover (Scoped to true hover pointers so mobile touch-scroll never sticks!) */
 .shop-now-cta::before {
   content: "";
   position: absolute;
@@ -98,10 +98,6 @@
   transform-origin: left center;
   transition: transform 420ms var(--ease-expo-out);
   z-index: 0;
-}
-
-.shop-now-cta:hover::before {
-  transform: scaleX(1);
 }
 
 .shop-now-hero::before {
@@ -115,12 +111,18 @@
   z-index: 0;
 }
 
-.shop-now-hero:hover {
-  color: #f8f7f4;
-}
+@media (hover: hover) and (pointer: fine) {
+  .shop-now-cta:hover::before {
+    transform: scaleX(1);
+  }
 
-.shop-now-hero:hover::before {
-  transform: scaleX(1);
+  .shop-now-hero:hover {
+    color: #f8f7f4;
+  }
+
+  .shop-now-hero:hover::before {
+    transform: scaleX(1);
+  }
 }
 
 .nap-link {
@@ -213,8 +215,10 @@
   transition: transform 750ms var(--ease-out-fluid);
 }
 
-.group:hover .editorial-img-zoom {
-  transform: scale(1.035);
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .editorial-img-zoom {
+    transform: scale(1.035);
+  }
 }
 
 .no-scrollbar::-webkit-scrollbar {

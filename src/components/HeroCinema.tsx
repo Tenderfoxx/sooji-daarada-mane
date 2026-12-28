@@ -69,6 +69,7 @@ const CAMPAIGN_SPREADS: CampaignSpread[] = [
 export function HeroCinema({ onEnterShop, onScrollToStory }: HeroCinemaProps) {
   const [activeIdx, setActiveIdx] = useState(0);
   const touchStartX = useRef<number | null>(null);
+  const touchStartY = useRef<number | null>(null);
   const spread = CAMPAIGN_SPREADS[activeIdx];
 
   useEffect(() => {
@@ -84,21 +85,26 @@ export function HeroCinema({ onEnterShop, onScrollToStory }: HeroCinemaProps) {
 
   const handleTouchStart = (e: TouchEvent) => {
     touchStartX.current = e.touches[0]?.clientX ?? null;
+    touchStartY.current = e.touches[0]?.clientY ?? null;
   };
 
   const handleTouchEnd = (e: TouchEvent) => {
-    if (touchStartX.current === null) return;
+    if (touchStartX.current === null || touchStartY.current === null) return;
     const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
-    const diff = touchStartX.current - endX;
-    if (Math.abs(diff) > 45) {
-      if (diff > 0) handleNext();
+    const endY = e.changedTouches[0]?.clientY ?? touchStartY.current;
+    const diffX = touchStartX.current - endX;
+    const diffY = touchStartY.current - endY;
+    // Only change slide on intentional horizontal swipe (never during vertical scroll)
+    if (Math.abs(diffX) > 55 && Math.abs(diffX) > Math.abs(diffY) * 1.4) {
+      if (diffX > 0) handleNext();
       else handlePrev();
     }
     touchStartX.current = null;
+    touchStartY.current = null;
   };
 
   return (
-    <section id="hero" className="bg-[#F8F7F4]">
+    <section id="hero" className="relative z-0 isolate bg-[#F8F7F4]">
       <div
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}

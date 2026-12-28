@@ -23,6 +23,7 @@ import { SearchOverlay } from './components/SearchOverlay';
 import { PolicyModal, TradeModal } from './components/TradePolicyModals';
 import { ConciergeWidget } from './components/ConciergeWidget';
 import { FloatingBagBar } from './components/FloatingBagBar';
+import { CookieBanner } from './components/CookieBanner';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -95,6 +96,7 @@ export function App() {
   const [policyModalId, setPolicyModalId] = useState<PolicyDoc['id'] | 'track' | null>(null);
   const [journalModalOpen, setJournalModalOpen] = useState(false);
   const [filterDrawerOpen, setFilterDrawerOpen] = useState(false);
+  const [cookieSettingsOpen, setCookieSettingsOpen] = useState(false);
 
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [bagAddedNote, setBagAddedNote] = useState<string | null>(null);
@@ -437,6 +439,7 @@ export function App() {
         onSelectCollection={handleEnterShop}
         onOpenPolicy={setPolicyModalId}
         onOpenTrade={() => setTradeOpen(true)}
+        onOpenCookies={() => setCookieSettingsOpen(true)}
       />
 
       {/* Crisp Monochrome Modals & Drawers */}
@@ -486,6 +489,14 @@ export function App() {
         hidden={anyOverlayOpen}
         justAddedNote={bagAddedNote}
         onOpenBag={() => setBagOpen(true)}
+      />
+
+      {/* Sculpted Editorial Cookie Consent Banner */}
+      <CookieBanner
+        forceOpen={cookieSettingsOpen}
+        hasBagBar={hasFloatingBagBar}
+        hiddenByOverlay={anyOverlayOpen}
+        onCloseForce={() => setCookieSettingsOpen(false)}
       />
 
       {/* Minimal Monochrome Toast (Wishlist actions; sits cleanly above Floating Bag Bar) */}
