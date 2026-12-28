@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { JOURNAL_ARTICLES, JournalArticle } from '../data/editorial';
 import { SafeImage } from './SafeImage';
 
@@ -7,7 +7,7 @@ interface JournalSectionProps {
   onModalStateChange?: (isOpen: boolean) => void;
 }
 
-// Distinct Horizontal Editorial Index List — Zero Structural Repetition With Product Grids
+// Restored Classic 3-Column Editorial Blog Grid with Aesthetic Real Internet Photography
 export function JournalSection({ onModalStateChange }: JournalSectionProps) {
   const [activeArticle, setActiveArticle] = useState<JournalArticle | null>(null);
 
@@ -26,57 +26,60 @@ export function JournalSection({ onModalStateChange }: JournalSectionProps) {
 
   return (
     <>
-      <section id="journal" className="py-24 sm:py-32 bg-[#F8F7F4] border-b border-[#E6E3DD]">
+      <section id="journal" className="py-14 sm:py-18 lg:py-20 bg-[#F8F7F4] border-b border-[#E6E3DD]">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-10 border-b border-[#E0DDD6]">
-            <h2 className="font-editorial text-3xl sm:text-5xl text-[#141413]">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-[#E0DDD6]">
+            <h2 className="font-editorial text-3xl sm:text-[2.65rem] text-[#141413]">
               The Sandur Journal
             </h2>
             <p className="max-w-md text-xs sm:text-sm text-[#54524E] leading-relaxed font-light">
-              Field monographs on GI 134 stitches, Ilkal pit-looms, and heirloom textile care.
+              Field monographs on GI 134 Lambani embroidery, Ilkal pit-looms, and heirloom silk care.
             </p>
           </div>
 
-          {/* Architectural Full-Width Horizontal Essay Index */}
-          <div className="divide-y divide-[#E4E1DA]">
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8">
             {JOURNAL_ARTICLES.map((article) => (
-              <article
-                key={article.id}
-                onClick={() => setActiveArticle(article)}
-                className="group py-9 sm:py-11 grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-10 items-center cursor-pointer transition-colors hover:bg-[#F1EFE9]/60 px-2 -mx-2"
-              >
-                <div className="md:col-span-2 flex md:flex-col justify-between gap-1 text-[10px] uppercase tracking-[0.2em] text-[#787570]">
-                  <span className="font-editorial text-lg text-[#141413] tracking-normal">
-                    {article.date}
-                  </span>
-                  <span>{article.readTime}</span>
-                </div>
+              <article key={article.id} className="group flex flex-col bg-[#FCFBFA] border border-[#E5E2DC]">
+                <button
+                  type="button"
+                  onClick={() => setActiveArticle(article)}
+                  className="block w-full aspect-[16/10.5] bg-[#1C1A18] overflow-hidden text-left cursor-pointer"
+                >
+                  <SafeImage
+                    src={article.image}
+                    fallbackSrc={article.fallbackImage}
+                    alt={article.title}
+                    objectPosition="center center"
+                    className="editorial-img-zoom w-full h-full object-cover contrast-[1.06] saturate-[1.07]"
+                  />
+                </button>
 
-                <div className="md:col-span-6">
-                  <h3 className="font-editorial text-2xl sm:text-[1.85rem] leading-[1.2] text-[#141413] group-hover:underline underline-offset-4">
-                    {article.title}
-                  </h3>
-                  <p className="mt-3 text-xs sm:text-sm text-[#54524E] leading-[1.8] font-light max-w-xl">
-                    {article.excerpt}
-                  </p>
-                </div>
-
-                <div className="md:col-span-3">
-                  <div className="aspect-[16/10] bg-[#1C1A18] overflow-hidden">
-                    <SafeImage
-                      src={article.image}
-                      fallbackSrc={article.fallbackImage}
-                      alt={article.title}
-                      objectPosition="center center"
-                      className="editorial-img-zoom w-full h-full object-cover contrast-[1.08] saturate-[1.1]"
-                    />
+                <div className="p-6 flex-1 flex flex-col justify-between">
+                  <div>
+                    <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-[#787570]">
+                      {article.category} · {article.readTime}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setActiveArticle(article)}
+                      className="mt-2.5 block text-left font-editorial text-xl sm:text-[1.38rem] leading-[1.28] text-[#141413] group-hover:underline underline-offset-4 cursor-pointer"
+                    >
+                      {article.title}
+                    </button>
+                    <p className="mt-2.5 text-xs text-[#54524E] leading-[1.75] font-light line-clamp-3">
+                      {article.excerpt}
+                    </p>
                   </div>
-                </div>
 
-                <div className="md:col-span-1 hidden md:flex justify-end">
-                  <span className="w-10 h-10 border border-[#D4D0C8] flex items-center justify-center text-[#141413] group-hover:bg-[#141413] group-hover:text-[#F8F7F4] group-hover:border-[#141413] transition-colors">
-                    <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
-                  </span>
+                  <div className="pt-5">
+                    <button
+                      type="button"
+                      onClick={() => setActiveArticle(article)}
+                      className="nap-link text-[#141413] cursor-pointer"
+                    >
+                      Read Story
+                    </button>
+                  </div>
                 </div>
               </article>
             ))}
@@ -111,7 +114,7 @@ export function JournalSection({ onModalStateChange }: JournalSectionProps) {
                 src={activeArticle.image}
                 fallbackSrc={activeArticle.fallbackImage}
                 alt={activeArticle.title}
-                className="w-full h-full object-cover contrast-[1.06] saturate-[1.08]"
+                className="w-full h-full object-cover contrast-[1.06] saturate-[1.06]"
               />
             </div>
 

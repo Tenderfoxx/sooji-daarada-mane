@@ -72,11 +72,11 @@ export function PatronVoices({ onQuickView }: PatronVoicesProps) {
   return (
     <section
       id="patron-letters"
-      className="py-24 sm:py-32 bg-[#F1EFE9] text-[#141413] border-b border-[#E6E3DD]"
+      className="py-14 sm:py-18 lg:py-20 bg-[#F1EFE9] text-[#141413] border-b border-[#E6E3DD]"
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 border-b border-[#DFDCD5]">
-          <h2 className="font-editorial text-3xl sm:text-5xl text-[#141413] leading-tight">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-8 border-b border-[#DFDCD5]">
+          <h2 className="font-editorial text-3xl sm:text-[2.65rem] text-[#141413] leading-tight">
             Worn &amp; Cherished
           </h2>
           <p className="max-w-md text-xs sm:text-sm text-[#54524E] leading-relaxed font-light">
@@ -85,7 +85,7 @@ export function PatronVoices({ onQuickView }: PatronVoicesProps) {
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-start">
           {/* Left 5 Cols — Live Cross-Dissolving Real Piece Portrait */}
           <div className="lg:col-span-5 lg:sticky lg:top-[132px]">
             <div className="bg-[#FCFBFA] border border-[#E5E2DC] p-3.5 sm:p-4">
@@ -135,8 +135,8 @@ export function PatronVoices({ onQuickView }: PatronVoicesProps) {
             </div>
           </div>
 
-          {/* Right 7 Cols — 6 Uniform Matte Collector Cards (Zero Colored Side Lines) */}
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          {/* Right 7 Cols — 6 Uniform Matte Collector Cards (Tight, Sculpted Spacing) */}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
             {TESTIMONIALS.map((item, idx) => {
               const isSelected = idx === activeIndex;
               const vis = PATRON_VISUALS[item.id] ?? PATRON_VISUALS['t-shefali'];
@@ -147,7 +147,7 @@ export function PatronVoices({ onQuickView }: PatronVoicesProps) {
                   key={item.id}
                   onClick={() => setActiveIndex(idx)}
                   onMouseEnter={() => setActiveIndex(idx)}
-                  className={`tactile-btn p-7 sm:p-8 border flex flex-col justify-between cursor-pointer transition-all duration-300 ${
+                  className={`tactile-btn p-6 border flex flex-col justify-between cursor-pointer transition-all duration-300 ${
                     isSelected
                       ? 'bg-[#141413] text-[#F8F7F4] border-[#141413]'
                       : 'bg-[#FCFBFA] text-[#141413] border-[#E5E2DC] hover:border-[#BDB9B0]'

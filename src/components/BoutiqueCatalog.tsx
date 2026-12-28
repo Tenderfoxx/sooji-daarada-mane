@@ -377,10 +377,10 @@ export function BoutiqueCatalog({
   );
 
   return (
-    <section id="boutique" className="py-20 sm:py-28 bg-[#FCFBFA] border-b border-[#E6E3DD]">
+    <section id="boutique" className="py-14 sm:py-18 lg:py-20 bg-[#FCFBFA] border-b border-[#E6E3DD]">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
         {/* Clean Net-a-Porter Archive Masthead — Excess Subheadings Removed */}
-        <div className="pb-8 border-b border-[#E6E3DD] flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div className="pb-6 border-b border-[#E6E3DD] flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="max-w-xl">
             <h2 className="font-editorial text-3xl sm:text-4xl lg:text-[2.75rem] text-[#141413] leading-tight">
               {activeCollectionMeta ? activeCollectionMeta.title : 'Complete Archive'}
@@ -518,7 +518,7 @@ export function BoutiqueCatalog({
         )}
 
         {/* Classic Net-a-Porter Two-Column Format: Sticky Left Facets + Spacious Clean Product Grid */}
-        <div className="pt-9 flex items-start gap-10 xl:gap-12">
+        <div className="pt-7 flex items-start gap-8 xl:gap-10">
           <aside className="hidden lg:block w-56 xl:w-60 shrink-0 sticky top-[132px]">
             {FilterPanel}
           </aside>
@@ -543,7 +543,7 @@ export function BoutiqueCatalog({
               </div>
             ) : (
               <div
-                className={`grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-12 ${
+                className={`grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-9 ${
                   denseGrid ? 'lg:grid-cols-3 xl:grid-cols-4' : 'lg:grid-cols-3'
                 }`}
               >

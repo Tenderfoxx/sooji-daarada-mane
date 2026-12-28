@@ -24,7 +24,7 @@ export function Footer({ onSelectCollection, onOpenPolicy, onOpenTrade }: Footer
     <footer className="bg-[#F1EFE9] text-[#141413] border-t border-[#E6E3DD]">
       {/* Newsletter Sign-Up Strip */}
       <div className="bg-[#FCFBFA] border-b border-[#E6E3DD]">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-9 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-6">
             <p className="eyebrow text-[#767676]">Early Access · One-of-One Drops</p>
             <h3 className="mt-1.5 font-editorial text-2xl sm:text-3xl text-[#000000]">
@@ -72,7 +72,7 @@ export function Footer({ onSelectCollection, onOpenPolicy, onOpenTrade }: Footer
       </div>
 
       {/* Architectural 4-Column Luxury Retail Directory */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 text-xs">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-11 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 text-xs">
         {/* Brand Identity */}
         <div className="lg:col-span-4 space-y-4">
           <div>

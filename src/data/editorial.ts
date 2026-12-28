@@ -165,8 +165,8 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     title: 'A Thread Through Sandur: Inside Karnataka’s GI-Tagged Lambani Embroidery',
     excerpt:
       'How nomadic Banjara women turned memory, tiny mirrors, and fourteen ancient stitches into one of India’s most unmistakable textile languages.',
-    image: 'https://soojidaara.in/cdn/shop/files/IMG_4226.jpg?v=1796817655',
-    fallbackImage: 'https://soojidaara.in/cdn/shop/files/IMG_4224.jpg?v=1796817655',
+    image: 'https://images.pexels.com/photos/37415386/pexels-photo-37415386/free-photo-of-artisan-textiles-hanging-in-indian-market.jpeg?auto=compress&w=1600',
+    fallbackImage: 'https://soojidaara.in/cdn/shop/files/IMG_4226.jpg?v=1796817655',
     sections: [
       {
         body: 'In the red-earth hills of Sandur, nestled in Karnataka’s Ballari district, needlework has never been mere ornament. For centuries, women of the Lambani (Banjara) community carried their history in thread, stitching dense geometric constellations onto handspun cloth to mark rites of passage, harvest joy, and protection.',
@@ -190,8 +190,8 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     title: 'When Ilkal Meets Lambani: The Confluence of Pit-Loom & Tribal Needle',
     excerpt:
       'Tracing the journey of a single Sooji Daarada Mane saree across two iconic North Karnataka craft clusters, from wooden shuttle to final mirror stitch.',
-    image: 'https://soojidaara.in/cdn/shop/files/WhatsAppImage2026-12-04at11.12.35_3.jpg?v=1796468502',
-    fallbackImage: 'https://soojidaara.in/cdn/shop/files/WhatsAppImage2026-12-04at11.12.32_1.jpg?v=1796465317',
+    image: 'https://images.pexels.com/photos/41249831/pexels-photo-41249831/free-photo-of-traditional-handloom-weaving-in-rustic-workshop.jpeg?auto=compress&w=1600',
+    fallbackImage: 'https://soojidaara.in/cdn/shop/files/WhatsAppImage2026-12-04at11.12.35_3.jpg?v=1796468502',
     sections: [
       {
         body: 'Long before a needle touches the pallu, our signature sarees begin life to the rhythmic clatter of pit looms in Ilkal, Bagalkot district. Here, master weavers practice Tope Teni, a rare three-shuttle technique that interlocks a breathable cotton body directly with a lustrous silk pallu and crimson temple border.',
@@ -215,8 +215,8 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     title: 'Caring for Heirloom Handlooms: Muslin, Shade & Generational Longevity',
     excerpt:
       'Simple studio rituals from Sandur to keep your Kasuti Kanjivarams, Ilkal cottons, and shisha mirrorwork luminous across decades.',
-    image: 'https://soojidaara.in/cdn/shop/files/WhatsAppImage2026-12-04at11.11.36_1.jpg?v=1796710299',
-    fallbackImage: 'https://soojidaara.in/cdn/shop/files/IMG_4331.jpg?v=1796888782',
+    image: 'https://images.pexels.com/photos/38890438/pexels-photo-38890438/free-photo-of-elegant-blue-banarasi-silk-saree-with-intricate-design.jpeg?auto=compress&w=1600',
+    fallbackImage: 'https://soojidaara.in/cdn/shop/files/WhatsAppImage2026-12-04at11.11.36_1.jpg?v=1796710299',
     sections: [
       {
         body: 'Handwoven silk and hand-embroidered cotton are living organic fibers. Treated with quiet attentiveness, a Kanjivaram Kasuti or Sandur Lambani saree grows softer, richer, and more personal with every decade it is worn.',

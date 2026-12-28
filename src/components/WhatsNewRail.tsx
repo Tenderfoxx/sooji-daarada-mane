@@ -31,7 +31,7 @@ export function WhatsNewRail({
   };
 
   return (
-    <section id="whats-new" className="py-20 sm:py-26 bg-[#FCFBFA] border-b border-[#E6E3DD]">
+    <section id="whats-new" className="py-14 sm:py-18 bg-[#FCFBFA] border-b border-[#E6E3DD]">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         {/* Clean Left 3-Column Editorial Anchor (Zero stacked subheadings) */}
         <div className="lg:col-span-3 lg:pr-4 flex flex-col justify-between h-full">
@@ -53,7 +53,7 @@ export function WhatsNewRail({
             </button>
           </div>
 
-          <div className="hidden lg:flex items-center gap-2 mt-12">
+          <div className="hidden lg:flex items-center gap-2 mt-8">
             <button
               type="button"
               onClick={() => scrollRail('left')}

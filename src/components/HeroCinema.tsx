@@ -95,7 +95,7 @@ export function HeroCinema({ onSelectCollection, onScrollToStory }: HeroCinemaPr
 
   return (
     <section id="hero" className="bg-[#F8F7F4]">
-      <div className="relative w-full h-[80vh] min-h-[580px] max-h-[840px] bg-[#1C1A18] overflow-hidden">
+      <div className="relative w-full h-[74vh] min-h-[520px] max-h-[740px] bg-[#1C1A18] overflow-hidden">
         {CAMPAIGN_SPREADS.map((item, idx) => {
           const isActive = idx === activeIdx;
           return (

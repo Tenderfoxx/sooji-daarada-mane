@@ -8,9 +8,9 @@ interface CollectionsShowcaseProps {
 // Distinct Asymmetric Editorial Spread — Unique Real Photos, Zero Repeating 3-Card Row
 export function CollectionsShowcase({ onSelectCollection }: CollectionsShowcaseProps) {
   return (
-    <section id="collections" className="py-20 sm:py-28 bg-[#F8F7F4] border-b border-[#E6E3DD]">
+    <section id="collections" className="py-14 sm:py-18 lg:py-20 bg-[#F8F7F4] border-b border-[#E6E3DD]">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Wide 7-Col Editorial Plate — Deep Indigo Kasuti Silk */}
           <article className="lg:col-span-7 group flex flex-col">
             <button
@@ -45,8 +45,8 @@ export function CollectionsShowcase({ onSelectCollection }: CollectionsShowcaseP
             </div>
           </article>
 
-          {/* Right Offset 5-Col Sculptural Column — Sindoor Red Ilkal & Blouses */}
-          <div className="lg:col-span-5 flex flex-col gap-12 lg:pt-14">
+          {/* Right 5-Col Column — Clean Top Alignment, Zero Awkward Offset Gap */}
+          <div className="lg:col-span-5 flex flex-col gap-8">
             <article className="group flex flex-col">
               <button
                 type="button"
