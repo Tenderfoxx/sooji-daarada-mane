@@ -237,19 +237,21 @@
   scrollbar-width: none;
 }
 
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
 
-::-webkit-scrollbar-track {
-  background: #f8f7f4;
-}
+  ::-webkit-scrollbar-track {
+    background: #f8f7f4;
+  }
 
-::-webkit-scrollbar-thumb {
-  background: #cfcbc3;
-}
+  ::-webkit-scrollbar-thumb {
+    background: #cfcbc3;
+  }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #141413;
+  ::-webkit-scrollbar-thumb:hover {
+    background: #141413;
+  }
 }

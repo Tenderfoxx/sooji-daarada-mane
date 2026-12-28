@@ -28,7 +28,7 @@ export function FloatingBagBar({
 
   return (
     <div
-      className="fixed inset-x-4 bottom-3.5 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:bottom-5 sm:w-full sm:max-w-[440px] z-40 animate-modal-reveal"
+      className="fixed inset-x-5 bottom-4 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:bottom-5 sm:w-full sm:max-w-[440px] z-40 animate-modal-reveal"
       style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
     >
       <button

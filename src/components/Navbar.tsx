@@ -77,20 +77,20 @@ export function Navbar({
         onMouseLeave={() => setMegaMenu(null)}
       >
         <div className="relative z-20 w-full glass-header border-b border-[#E6E3DD]">
-          <div className="max-w-[1440px] mx-auto px-3.5 sm:px-8 h-16 sm:h-[78px] grid grid-cols-[36px_1fr_36px] lg:grid-cols-3 items-center gap-1.5 sm:gap-4">
-          {/* Left: Mobile Menu Button (36px) + Desktop Side Search Bar (auto-hides cleanly on scroll) */}
-          <div className="flex items-center min-w-0">
+          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 h-16 sm:h-[78px] grid grid-cols-[40px_1fr_40px] lg:grid-cols-3 items-center gap-2 sm:gap-4">
+          {/* Left: Mobile Menu Button (40px) + Desktop Side Search Bar (auto-hides cleanly on scroll) */}
+          <div className="flex items-center justify-start min-w-0">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
-              className="tactile-btn lg:hidden relative w-9 h-9 -ml-1 flex items-center justify-center text-[#141413] shrink-0 cursor-pointer"
+              className="tactile-btn lg:hidden relative w-10 h-10 flex items-center justify-start text-[#141413] shrink-0 cursor-pointer"
             >
               <Menu className="w-5 h-5" strokeWidth={1.6} />
               {bagCount > 0 && (
                 <span
                   aria-hidden="true"
-                  className="absolute top-1.5 right-1 w-2 h-2 rounded-full bg-[#141413]"
+                  className="absolute top-2 left-4 w-2 h-2 rounded-full bg-[#141413]"
                 />
               )}
             </button>
@@ -133,24 +133,24 @@ export function Navbar({
             </div>
           </div>
 
-          {/* Center: Official Brand Crest + Dead-Center Wordmark in Editorial Serif & Kannada */}
-          <div className="text-center min-w-0 overflow-hidden">
+          {/* Center: Pure Optically & Mathematically Centered Wordmark + Kannada (Crest sits beside on desktop, mirrors Menu on mobile right!) */}
+          <div className="flex items-center justify-center text-center min-w-0">
             <button
               type="button"
               onClick={() => openHomeSection('#hero')}
-              className="tactile-btn inline-flex items-center justify-center gap-2 sm:gap-3 max-w-full cursor-pointer"
+              className="tactile-btn inline-flex items-center justify-center gap-3 max-w-full cursor-pointer"
             >
               <img
                 src={BRAND_CONTACT.logoUrl}
                 alt="Sooji Daarada Mane crest"
-                className="h-7 min-[380px]:h-8 sm:h-11 w-auto object-contain shrink-0"
+                className="hidden lg:block h-11 w-auto object-contain shrink-0"
               />
-              <span className="flex flex-col items-start sm:items-center min-w-0">
-                <span className="font-editorial text-[clamp(11px,3.4vw,15px)] sm:text-[1.45rem] md:text-[1.65rem] tracking-[0.06em] sm:tracking-[0.16em] uppercase text-[#141413] leading-none whitespace-nowrap">
+              <span className="flex flex-col items-center text-center min-w-0">
+                <span className="font-editorial text-[clamp(13px,4vw,16.5px)] sm:text-[1.5rem] md:text-[1.7rem] tracking-[0.11em] sm:tracking-[0.17em] uppercase text-[#141413] leading-none whitespace-nowrap">
                   SOOJI DAARADA MANE
                 </span>
-                <span className="inline-flex items-center gap-1.5 sm:gap-2 mt-1 text-[10px] sm:text-[11px] tracking-[0.1em] sm:tracking-[0.18em] uppercase text-[#6E6B66] whitespace-nowrap">
-                  <span className="font-kannada tracking-normal text-[10px] min-[380px]:text-[11px] sm:text-xs text-[#54524E]">
+                <span className="inline-flex items-center justify-center gap-1.5 sm:gap-2 mt-1 text-[10px] sm:text-[11px] tracking-[0.12em] sm:tracking-[0.18em] uppercase text-[#6E6B66] whitespace-nowrap">
+                  <span className="font-kannada tracking-normal text-[11px] sm:text-xs text-[#54524E]">
                     {BRAND_CONTACT.kannadaName}
                   </span>
                   <span className="hidden sm:inline">·</span>
@@ -160,20 +160,37 @@ export function Navbar({
             </button>
           </div>
 
-          {/* Right: 36px Mirror Slot on Mobile (Clean Search trigger once scrolled) + Desktop Saved & Bag */}
+          {/* Right: Balanced 40px Mobile Slot (Official Crest at top, Search Icon on scroll) + Desktop Saved & Bag */}
           <div className="flex items-center justify-end gap-5 shrink-0">
-            {/* Mobile Right Mirror Slot — keeps logo 100% centered; reveals Search icon when bar hides */}
-            <div className="lg:hidden w-9 h-9 flex items-center justify-end">
+            <div className="lg:hidden relative w-10 h-10 flex items-center justify-end">
+              {/* Official Brand Crest mirroring left Menu icon when at top of page */}
+              <button
+                type="button"
+                onClick={() => openHomeSection('#hero')}
+                aria-label="Sooji Daarada Mane home"
+                tabIndex={isScrolled ? -1 : 0}
+                className={`tactile-btn absolute inset-0 flex items-center justify-end transition-opacity duration-250 cursor-pointer ${
+                  isScrolled ? 'opacity-0 pointer-events-none' : 'opacity-100 pointer-events-auto'
+                }`}
+              >
+                <img
+                  src={BRAND_CONTACT.logoUrl}
+                  alt="Sooji Daarada Mane crest"
+                  className="h-9 w-auto object-contain"
+                />
+              </button>
+
+              {/* Clean Search Trigger when scrolled down and Search bar is hidden */}
               <button
                 type="button"
                 onClick={() => onOpenSearch(searchInput.trim())}
                 aria-label="Open search"
                 tabIndex={isScrolled ? 0 : -1}
-                className={`tactile-btn w-9 h-9 -mr-1 flex items-center justify-center text-[#141413] transition-opacity duration-250 cursor-pointer ${
+                className={`tactile-btn absolute inset-0 flex items-center justify-end text-[#141413] transition-opacity duration-250 cursor-pointer ${
                   isScrolled ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
                 }`}
               >
-                <Search className="w-[18px] h-[18px]" strokeWidth={1.6} />
+                <Search className="w-5 h-5" strokeWidth={1.6} />
               </button>
             </div>
 

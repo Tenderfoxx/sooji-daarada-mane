@@ -32,7 +32,7 @@ export function WhatsNewRail({
 
   return (
     <section id="whats-new" className="py-10 sm:py-16 bg-[#FCFBFA] border-b border-[#E6E3DD]">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
         {/* Clean Left 3-Column Editorial Anchor (Zero stacked subheadings) */}
         <div className="lg:col-span-3 lg:pr-4 flex flex-col justify-between h-full">
           <div>

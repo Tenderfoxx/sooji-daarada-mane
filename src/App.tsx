@@ -359,7 +359,7 @@ export function App() {
         <main className="w-full overflow-x-clip">
           {/* Clean Shop Header Banner */}
           <div className="bg-[#F1EFE9] border-b border-[#E6E3DD]">
-            <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-4 sm:py-5 flex flex-col md:flex-row md:items-center justify-between gap-3.5">
+            <div className="max-w-[1440px] mx-auto px-5 sm:px-8 py-4 sm:py-5 flex flex-col md:flex-row md:items-center justify-between gap-3.5">
               <div className="flex items-center gap-3">
                 <button
                   type="button"

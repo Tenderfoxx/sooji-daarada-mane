@@ -378,7 +378,7 @@ export function BoutiqueCatalog({
 
   return (
     <section id="boutique" className="py-10 sm:py-16 lg:py-20 bg-[#FCFBFA] border-b border-[#E6E3DD]">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
         {/* Clean Shop Masthead */}
         <div className="pb-5 sm:pb-6 border-b border-[#E6E3DD] flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="flex items-baseline justify-between md:block max-w-xl">

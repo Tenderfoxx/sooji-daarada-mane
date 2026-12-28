@@ -24,7 +24,7 @@ export function ConciergeWidget({
 
   return (
     <div
-      className={`fixed right-4 lg:right-0 lg:bottom-10 z-30 flex flex-col lg:flex-row items-end gap-2 transition-all duration-300 ${
+      className={`fixed right-5 lg:right-0 lg:bottom-10 z-30 flex flex-col lg:flex-row items-end gap-2 transition-all duration-300 ${
         liftForBagBar ? 'bottom-[88px]' : 'bottom-4'
       }`}
     >
