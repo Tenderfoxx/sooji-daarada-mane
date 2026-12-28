@@ -22,6 +22,7 @@ import { BagDrawer, BagItem } from './components/BagDrawer';
 import { SearchOverlay } from './components/SearchOverlay';
 import { PolicyModal, TradeModal } from './components/TradePolicyModals';
 import { ConciergeWidget } from './components/ConciergeWidget';
+import { FloatingBagBar } from './components/FloatingBagBar';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -96,12 +97,20 @@ export function App() {
   const [filterDrawerOpen, setFilterDrawerOpen] = useState(false);
 
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [bagAddedNote, setBagAddedNote] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
+  const bagNoteTimerRef = useRef<number | null>(null);
 
   const showToast = useCallback((message: string) => {
     setToastMessage(message);
     if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
     toastTimerRef.current = window.setTimeout(() => setToastMessage(null), 2600);
+  }, []);
+
+  const showBagAdded = useCallback((message: string) => {
+    setBagAddedNote(message);
+    if (bagNoteTimerRef.current) window.clearTimeout(bagNoteTimerRef.current);
+    bagNoteTimerRef.current = window.setTimeout(() => setBagAddedNote(null), 2400);
   }, []);
 
   // Sync browser back/forward hash navigation
@@ -265,9 +274,9 @@ export function App() {
         }
         return [...prev, { product, quantity: 1 }];
       });
-      showToast(`Added “${product.name}” to Bag`);
+      showBagAdded('Added to your bag');
     },
-    [showToast]
+    [showBagAdded]
   );
 
   const handleUpdateQty = useCallback((productId: string, delta: number) => {
@@ -296,12 +305,15 @@ export function App() {
   );
 
   const bagCount = bagItems.reduce((sum, item) => sum + item.quantity, 0);
+  const bagSubtotal = bagItems.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+  const hasFloatingBagBar = bagCount > 0 && !anyOverlayOpen;
 
   return (
-    <div className="min-h-screen bg-[#F8F7F4] text-[#141413]">
+    <div className="min-h-screen bg-[#F1EFE9] text-[#141413]">
       <Navbar
         activePage={activePage}
         bagCount={bagCount}
+        bagSubtotal={bagSubtotal}
         wishlistCount={wishlistIds.length}
         onGoHome={handleGoHome}
         onEnterShop={handleEnterShop}
@@ -421,6 +433,7 @@ export function App() {
       )}
 
       <Footer
+        hasBagBar={hasFloatingBagBar}
         onSelectCollection={handleEnterShop}
         onOpenPolicy={setPolicyModalId}
         onOpenTrade={() => setTradeOpen(true)}
@@ -462,16 +475,27 @@ export function App() {
 
       <ConciergeWidget
         hidden={anyOverlayOpen}
+        liftForBagBar={hasFloatingBagBar}
         onOpenTrack={() => setPolicyModalId('track')}
         onOpenTrade={() => setTradeOpen(true)}
       />
 
-      {/* Minimal Monochrome Toast */}
+      {/* Luxury Floating Bottom Bag Bar (Appears whenever Bag has items) */}
+      <FloatingBagBar
+        items={bagItems}
+        hidden={anyOverlayOpen}
+        justAddedNote={bagAddedNote}
+        onOpenBag={() => setBagOpen(true)}
+      />
+
+      {/* Minimal Monochrome Toast (Wishlist actions; sits cleanly above Floating Bag Bar) */}
       {toastMessage && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-4 left-4 right-16 sm:right-auto sm:bottom-5 sm:left-5 z-[70] max-w-sm bg-[#141413] text-[#F8F7F4] px-4 py-3 border border-white/15 shadow-xl flex items-center gap-2.5 text-xs animate-modal-reveal"
+          className={`fixed left-4 right-16 sm:right-auto sm:left-5 z-[70] max-w-sm bg-[#141413] text-[#F8F7F4] px-4 py-3 border border-white/15 shadow-xl flex items-center gap-2.5 text-xs animate-modal-reveal ${
+            hasFloatingBagBar ? 'bottom-[88px] sm:bottom-20' : 'bottom-4 sm:bottom-5'
+          }`}
         >
           <Check className="w-3.5 h-3.5 shrink-0" strokeWidth={2.2} />
           <span className="truncate">{toastMessage}</span>

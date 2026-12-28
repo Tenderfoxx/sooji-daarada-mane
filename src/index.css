@@ -25,17 +25,19 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: var(--canvas);
+    background-color: #f1efe9;
     color: var(--ink);
     scroll-behavior: auto;
+    overscroll-behavior-y: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
     overflow-x: hidden;
-    background-color: var(--canvas);
+    background-color: #f1efe9;
     color: var(--ink);
+    overscroll-behavior-y: none;
   }
 
   ::selection {

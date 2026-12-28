@@ -1,6 +1,6 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import { ArrowRight, Heart, Menu, Search, ShoppingBag, X } from 'lucide-react';
-import { BRAND_CONTACT, CollectionSlug } from '../data/catalog';
+import { BRAND_CONTACT, CollectionSlug, formatINR } from '../data/catalog';
 import { SafeImage } from './SafeImage';
 
 export type ActivePage = 'home' | 'shop';
@@ -8,6 +8,7 @@ export type ActivePage = 'home' | 'shop';
 interface NavbarProps {
   activePage: ActivePage;
   bagCount: number;
+  bagSubtotal: number;
   wishlistCount: number;
   onGoHome: (sectionSelector?: string) => void;
   onEnterShop: (slug?: CollectionSlug) => void;
@@ -22,6 +23,7 @@ type MegaKey = 'shop' | null;
 export function Navbar({
   activePage,
   bagCount,
+  bagSubtotal,
   wishlistCount,
   onGoHome,
   onEnterShop,
@@ -33,6 +35,22 @@ export function Navbar({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [megaMenu, setMegaMenu] = useState<MegaKey>(null);
   const [searchInput, setSearchInput] = useState('');
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  // Smoothly hide search bar once the user scrolls down
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY || document.documentElement.scrollTop;
+      setIsScrolled((prev) => {
+        if (!prev && y > 56) return true;
+        if (prev && y < 24) return false;
+        return prev;
+      });
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const openShop = (slug: CollectionSlug = 'all') => {
     setMegaMenu(null);
@@ -53,54 +71,76 @@ export function Navbar({
 
   return (
     <>
-      {/* Sticky Luxury Editorial Masthead — Zero Mobile Overlap, Centered Kannada Wordmark */}
+      {/* Sticky Editorial Masthead — True Mathematical Center on Mobile + Scroll-Hide Search */}
       <header
         className="sticky top-0 z-30 glass-header border-b border-[#E6E3DD]"
         onMouseLeave={() => setMegaMenu(null)}
       >
-        <div className="max-w-[1440px] mx-auto px-3.5 sm:px-8 h-16 sm:h-[78px] grid grid-cols-[auto_1fr_auto] lg:grid-cols-3 items-center gap-2 sm:gap-4">
-          {/* Left: Mobile Menu + Wider Desktop Side Search Bar */}
-          <div className="flex items-center gap-2 min-w-0">
+        {/* Top Masthead Row: Exact 40px Left / 1fr Center / 40px Right on Mobile */}
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 sm:h-[78px] grid grid-cols-[40px_1fr_40px] lg:grid-cols-3 items-center gap-2 sm:gap-4">
+          {/* Left: Mobile Menu Button (40px) + Desktop Side Search Bar (auto-hides cleanly on scroll) */}
+          <div className="flex items-center min-w-0">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
-              className="tactile-btn lg:hidden w-10 h-10 -ml-1.5 flex items-center justify-center text-[#141413] shrink-0 cursor-pointer"
+              className="tactile-btn lg:hidden relative w-10 h-10 -ml-1.5 flex items-center justify-center text-[#141413] shrink-0 cursor-pointer"
             >
               <Menu className="w-5 h-5" strokeWidth={1.6} />
+              {bagCount > 0 && (
+                <span
+                  aria-hidden="true"
+                  className="absolute top-2 right-1.5 w-2 h-2 rounded-full bg-[#141413]"
+                />
+              )}
             </button>
 
-            <form
-              onSubmit={handleSearchSubmit}
-              className="hidden lg:flex items-center w-full max-w-[340px] h-10 bg-[#FCFBFA] border border-[#C8C4BC] hover:border-[#141413] focus-within:border-[#141413] transition-colors"
-            >
-              <Search className="w-4 h-4 ml-3 text-[#54524E] shrink-0" strokeWidth={1.7} />
-              <input
-                type="search"
-                value={searchInput}
-                onChange={(e) => setSearchInput(e.target.value)}
-                placeholder="Search sarees, Kasuti, potlis..."
-                aria-label="Search products"
-                className="flex-1 min-w-0 h-full px-2.5 bg-transparent text-sm text-[#141413] placeholder:text-[#787570] focus:outline-none"
-              />
-              <button
-                type="submit"
-                aria-label="Run search"
-                className="tactile-btn h-full px-3.5 bg-[#141413] text-[#F8F7F4] text-[11px] font-medium uppercase tracking-[0.12em] hover:bg-[#2F2D2A] shrink-0 cursor-pointer"
-              >
-                Search
-              </button>
-            </form>
+            {/* Desktop Wide Search Bar (fades & tucks cleanly when scrolling down) */}
+            <div className="hidden lg:flex items-center w-full max-w-[340px]">
+              {isScrolled ? (
+                <button
+                  type="button"
+                  onClick={() => onOpenSearch('')}
+                  aria-label="Open search"
+                  className="tactile-btn inline-flex items-center gap-2 px-3 py-2 text-[#54524E] hover:text-[#141413] cursor-pointer"
+                >
+                  <Search className="w-4 h-4" strokeWidth={1.7} />
+                  <span className="text-xs uppercase tracking-[0.14em]">Search</span>
+                </button>
+              ) : (
+                <form
+                  onSubmit={handleSearchSubmit}
+                  className="flex items-center w-full h-10 bg-[#FCFBFA] border border-[#C8C4BC] hover:border-[#141413] focus-within:border-[#141413] transition-all duration-300"
+                >
+                  <Search className="w-4 h-4 ml-3 text-[#54524E] shrink-0" strokeWidth={1.7} />
+                  <input
+                    type="search"
+                    value={searchInput}
+                    onChange={(e) => setSearchInput(e.target.value)}
+                    placeholder="Search sarees, Kasuti, potlis..."
+                    aria-label="Search products"
+                    className="flex-1 min-w-0 h-full px-2.5 bg-transparent text-sm text-[#141413] placeholder:text-[#787570] focus:outline-none"
+                  />
+                  <button
+                    type="submit"
+                    aria-label="Run search"
+                    className="tactile-btn h-full px-3.5 bg-[#141413] text-[#F8F7F4] text-[11px] font-medium uppercase tracking-[0.12em] hover:bg-[#2F2D2A] shrink-0 cursor-pointer"
+                  >
+                    Search
+                  </button>
+                </form>
+              )}
+            </div>
           </div>
 
-          {/* Center: Classic Centered Wordmark in Exact Font + Kannada (Fits cleanly on 375px+) */}
-          <div className="text-center min-w-0 px-1">
+          {/* Center: Mathematically Dead-Center Wordmark in Editorial Serif + Kannada */}
+          <div className="text-center min-w-0">
             <button
               type="button"
               onClick={() => openHomeSection('#hero')}
               className="tactile-btn inline-flex flex-col items-center max-w-full cursor-pointer"
             >
-              <span className="font-editorial text-[14px] min-[390px]:text-[15.5px] sm:text-[1.55rem] md:text-[1.75rem] tracking-[0.11em] sm:tracking-[0.18em] uppercase text-[#141413] leading-none whitespace-nowrap">
+              <span className="font-editorial text-[16px] min-[390px]:text-[17.5px] sm:text-[1.6rem] md:text-[1.8rem] tracking-[0.14em] sm:tracking-[0.18em] uppercase text-[#141413] leading-none whitespace-nowrap">
                 SOOJI DAARADA MANE
               </span>
               <span className="inline-flex items-center gap-1.5 sm:gap-2 mt-1 sm:mt-1.5 text-[10px] sm:text-[11px] tracking-[0.14em] sm:tracking-[0.2em] uppercase text-[#6E6B66] whitespace-nowrap">
@@ -113,62 +153,84 @@ export function Navbar({
             </button>
           </div>
 
-          {/* Right: Clean Saved & Bag Utilities */}
-          <div className="flex items-center justify-end gap-2.5 sm:gap-5 shrink-0">
+          {/* Right: 40px Mirror Slot on Mobile (Clean Search trigger once scrolled) + Desktop Saved & Bag */}
+          <div className="flex items-center justify-end gap-5 shrink-0">
+            {/* Mobile Right Mirror Slot — keeps logo 100% centered; reveals Search icon when bar hides */}
+            <div className="lg:hidden w-10 h-10 flex items-center justify-end">
+              <button
+                type="button"
+                onClick={() => onOpenSearch(searchInput.trim())}
+                aria-label="Open search"
+                tabIndex={isScrolled ? 0 : -1}
+                className={`tactile-btn w-10 h-10 -mr-1.5 flex items-center justify-center text-[#141413] transition-opacity duration-250 cursor-pointer ${
+                  isScrolled ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+                }`}
+              >
+                <Search className="w-[18px] h-[18px]" strokeWidth={1.6} />
+              </button>
+            </div>
+
+            {/* Desktop Saved & Bag */}
             <button
               type="button"
               onClick={onOpenWishlist}
               aria-label="Saved pieces"
-              className="tactile-btn w-9 h-9 sm:w-auto sm:h-auto flex items-center justify-center sm:inline-flex sm:gap-1.5 text-[#141413] hover:opacity-65 cursor-pointer"
+              className="tactile-btn hidden lg:inline-flex items-center gap-1.5 text-[#141413] hover:opacity-65 cursor-pointer"
             >
               <Heart className="w-[18px] h-[18px]" strokeWidth={1.6} />
               <span className="hidden xl:inline text-xs font-medium uppercase tracking-[0.14em]">
                 Saved
               </span>
-              {wishlistCount > 0 && (
-                <span className="hidden sm:inline text-xs font-semibold">({wishlistCount})</span>
-              )}
+              {wishlistCount > 0 && <span className="text-xs font-semibold">({wishlistCount})</span>}
             </button>
 
             <button
               type="button"
               onClick={onOpenBag}
               aria-label="Shopping bag"
-              className="tactile-btn inline-flex items-center gap-1.5 sm:gap-2 text-[#141413] hover:opacity-65 cursor-pointer"
+              className="tactile-btn hidden lg:inline-flex items-center gap-2 text-[#141413] hover:opacity-65 cursor-pointer"
             >
               <ShoppingBag className="w-[18px] h-[18px]" strokeWidth={1.6} />
               <span className="hidden xl:inline text-xs font-medium uppercase tracking-[0.14em]">
                 Bag
               </span>
-              <span className="min-w-[20px] h-[20px] px-1.5 bg-[#141413] text-[#F8F7F4] text-[11px] sm:text-xs font-semibold flex items-center justify-center">
+              <span className="min-w-[20px] h-[20px] px-1.5 bg-[#141413] text-[#F8F7F4] text-xs font-semibold flex items-center justify-center">
                 {bagCount}
               </span>
             </button>
           </div>
         </div>
 
-        {/* Mobile & Tablet Full-Width Symmetrical Search Bar */}
-        <div className="lg:hidden px-4 pb-3">
-          <form
-            onSubmit={handleSearchSubmit}
-            className="flex items-center w-full h-10 bg-[#FCFBFA] border border-[#C8C4BC] focus-within:border-[#141413]"
-          >
-            <Search className="w-4 h-4 ml-3 text-[#54524E] shrink-0" strokeWidth={1.7} />
-            <input
-              type="search"
-              value={searchInput}
-              onChange={(e) => setSearchInput(e.target.value)}
-              placeholder="Search sarees, Kasuti, potlis..."
-              aria-label="Search products"
-              className="flex-1 min-w-0 h-full px-2.5 bg-transparent text-sm text-[#141413] placeholder:text-[#787570] focus:outline-none"
-            />
-            <button
-              type="submit"
-              className="tactile-btn h-full px-4 bg-[#141413] text-[#F8F7F4] text-xs font-medium uppercase tracking-[0.12em] shrink-0 cursor-pointer"
+        {/* Mobile Full-Width Search Bar — Smoothly Collapses & Disappears When Scrolling Down */}
+        <div
+          className={`lg:hidden overflow-hidden transition-all duration-300 ease-out ${
+            isScrolled
+              ? 'max-h-0 opacity-0 pointer-events-none'
+              : 'max-h-16 opacity-100 pb-3'
+          }`}
+        >
+          <div className="px-4">
+            <form
+              onSubmit={handleSearchSubmit}
+              className="flex items-center w-full h-10 bg-[#FCFBFA] border border-[#C8C4BC] focus-within:border-[#141413]"
             >
-              Search
-            </button>
-          </form>
+              <Search className="w-4 h-4 ml-3 text-[#54524E] shrink-0" strokeWidth={1.7} />
+              <input
+                type="search"
+                value={searchInput}
+                onChange={(e) => setSearchInput(e.target.value)}
+                placeholder="Search sarees, Kasuti, potlis..."
+                aria-label="Search products"
+                className="flex-1 min-w-0 h-full px-2.5 bg-transparent text-sm text-[#141413] placeholder:text-[#787570] focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="tactile-btn h-full px-4 bg-[#141413] text-[#F8F7F4] text-xs font-medium uppercase tracking-[0.12em] shrink-0 cursor-pointer"
+              >
+                Search
+              </button>
+            </form>
+          </div>
         </div>
 
         {/* Desktop Single-Row Navigation Strip */}
@@ -367,7 +429,7 @@ export function Navbar({
         )}
       </header>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile Navigation Sidebar — Houses Bag & Saved Cleanly So Masthead Logo Stays Dead-Center */}
       {mobileOpen && (
         <div className="fixed inset-0 z-[60] lg:hidden animate-backdrop-fade">
           <div
@@ -376,7 +438,7 @@ export function Navbar({
           />
           <div
             data-lenis-prevent
-            className="absolute inset-y-0 left-0 w-[86vw] max-w-xs bg-[#FCFBFA] text-[#141413] p-6 flex flex-col justify-between overflow-y-auto shadow-2xl"
+            className="absolute inset-y-0 left-0 w-[86vw] max-w-xs bg-[#FCFBFA] text-[#141413] p-6 flex flex-col justify-between overflow-y-auto overscroll-contain shadow-2xl"
           >
             <div>
               <div className="flex items-center justify-between pb-5 border-b border-[#E6E3DD]">
@@ -398,10 +460,53 @@ export function Navbar({
                 </button>
               </div>
 
+              {/* Dedicated Bag & Saved Utilities Inside Mobile Sidebar */}
+              <div className="mt-5 grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onOpenBag();
+                  }}
+                  className="tactile-btn p-3 bg-[#141413] text-[#F8F7F4] text-left flex flex-col justify-between gap-2 cursor-pointer"
+                >
+                  <div className="flex items-center justify-between">
+                    <ShoppingBag className="w-4 h-4" strokeWidth={1.6} />
+                    <span className="min-w-[20px] h-5 px-1.5 bg-[#F8F7F4] text-[#141413] text-[11px] font-semibold flex items-center justify-center">
+                      {bagCount}
+                    </span>
+                  </div>
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em]">My Bag</p>
+                    <p className="text-[11px] text-white/70 mt-0.5">
+                      {bagCount > 0 ? formatINR(bagSubtotal) : 'Empty'}
+                    </p>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onOpenWishlist();
+                  }}
+                  className="tactile-btn p-3 bg-[#F1EFE9] border border-[#DFDCD5] text-[#141413] text-left flex flex-col justify-between gap-2 cursor-pointer"
+                >
+                  <div className="flex items-center justify-between">
+                    <Heart className="w-4 h-4" strokeWidth={1.6} />
+                    <span className="text-xs font-semibold text-[#54524E]">{wishlistCount}</span>
+                  </div>
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em]">Saved</p>
+                    <p className="text-[11px] text-[#6E6B66] mt-0.5">Wishlist</p>
+                  </div>
+                </button>
+              </div>
+
               <button
                 type="button"
                 onClick={() => openShop('all')}
-                className="tactile-btn mt-5 w-full py-3.5 bg-[#141413] text-[#F8F7F4] text-xs font-semibold uppercase tracking-[0.18em] inline-flex items-center justify-center gap-2 cursor-pointer"
+                className="tactile-btn mt-3 w-full py-3 border border-[#141413] text-[#141413] text-xs font-semibold uppercase tracking-[0.16em] inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Shop All Collections</span>
                 <ArrowRight className="w-4 h-4" />

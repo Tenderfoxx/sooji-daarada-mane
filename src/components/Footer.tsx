@@ -4,12 +4,18 @@ import { BRAND_CONTACT, COLLECTIONS, CollectionSlug } from '../data/catalog';
 import { PolicyDoc } from '../data/editorial';
 
 interface FooterProps {
+  hasBagBar?: boolean;
   onSelectCollection: (slug: CollectionSlug) => void;
   onOpenPolicy: (id: PolicyDoc['id'] | 'track') => void;
   onOpenTrade: () => void;
 }
 
-export function Footer({ onSelectCollection, onOpenPolicy, onOpenTrade }: FooterProps) {
+export function Footer({
+  hasBagBar = false,
+  onSelectCollection,
+  onOpenPolicy,
+  onOpenTrade,
+}: FooterProps) {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
@@ -209,11 +215,20 @@ export function Footer({ onSelectCollection, onOpenPolicy, onOpenTrade }: Footer
         </div>
       </div>
 
-      {/* Bottom Legal Bar — Generous right clearance so floating Concierge button never overlaps */}
-      <div className="border-t border-[#E6E3DD] bg-[#F8F7F4]">
-        <div className="max-w-[1440px] mx-auto pl-4 pr-4 sm:pl-8 sm:pr-44 lg:pl-8 lg:pr-48 py-5 pb-20 sm:pb-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#6E6B66]">
-          <p>© {new Date().getFullYear()} {BRAND_CONTACT.brandName}. Sandur, Karnataka.</p>
-          <p className="uppercase tracking-[0.12em]">
+      {/* Grounded, Stiff Seamless Cream Bottom Ending */}
+      <div
+        className="border-t border-[#DFDCD5] bg-[#F1EFE9]"
+        style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
+      >
+        <div
+          className={`max-w-[1440px] mx-auto pl-4 pr-4 sm:pl-8 sm:pr-44 lg:pl-8 lg:pr-48 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#54524E] ${
+            hasBagBar ? 'pb-36 sm:pb-24 lg:pb-6' : 'pb-16 sm:pb-6'
+          }`}
+        >
+          <p className="font-medium text-[#141413]">
+            © {new Date().getFullYear()} {BRAND_CONTACT.brandName} · Sandur, Karnataka
+          </p>
+          <p className="uppercase tracking-[0.14em] text-[11px] text-[#6E6B66]">
             Handmade in Karnataka · GI 134
           </p>
         </div>

@@ -4,11 +4,17 @@ import { BRAND_CONTACT } from '../data/catalog';
 
 interface ConciergeWidgetProps {
   hidden?: boolean;
+  liftForBagBar?: boolean;
   onOpenTrack: () => void;
   onOpenTrade: () => void;
 }
 
-export function ConciergeWidget({ hidden = false, onOpenTrack, onOpenTrade }: ConciergeWidgetProps) {
+export function ConciergeWidget({
+  hidden = false,
+  liftForBagBar = false,
+  onOpenTrack,
+  onOpenTrade,
+}: ConciergeWidgetProps) {
   const [open, setOpen] = useState(false);
 
   if (hidden) return null;
@@ -17,7 +23,11 @@ export function ConciergeWidget({ hidden = false, onOpenTrack, onOpenTrade }: Co
     `https://wa.me/${BRAND_CONTACT.phoneRaw}?text=${encodeURIComponent(topic)}`;
 
   return (
-    <div className="fixed right-4 bottom-4 lg:right-0 lg:bottom-10 z-30 flex flex-col lg:flex-row items-end gap-2">
+    <div
+      className={`fixed right-4 lg:right-0 lg:bottom-10 z-30 flex flex-col lg:flex-row items-end gap-2 transition-all duration-300 ${
+        liftForBagBar ? 'bottom-[88px]' : 'bottom-4'
+      }`}
+    >
       {open && (
         <div className="lg:mr-2 w-[calc(100vw-2rem)] max-w-[310px] bg-white text-[#111111] border border-[#111111] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.35)] overflow-hidden animate-modal-reveal">
           <div className="px-5 py-4 bg-[#111111] text-white flex items-center justify-between">
